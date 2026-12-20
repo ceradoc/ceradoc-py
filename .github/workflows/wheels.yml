@@ -1,0 +1,92 @@
+name: Wheels
+
+# Builds precompiled Python wheels for the `ceradoc` distribution on
+# native runners and smoke-tests each wheel against the parity suite.
+
+on:
+  workflow_dispatch:
+  workflow_call:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'pyproject.toml'
+      - 'src/**'
+      - 'tests/**'
+      - '.github/workflows/wheels.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  linux-wheels:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+            dist: linux-x86_64
+          - os: ubuntu-22.04-arm
+            target: aarch64-unknown-linux-gnu
+            dist: linux-aarch64
+    steps:
+      - uses: actions/checkout@v4
+      - uses: PyO3/maturin-action@v1
+        with:
+          target: ${{ matrix.target }}
+          manylinux: auto
+          args: --release --out dist
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Smoke the wheel
+        run: |
+          python3 -m pip install dist/*.whl
+          python3 tests/test_python_parity.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-${{ matrix.dist }}
+          path: dist/*.whl
+          if-no-files-found: error
+
+  native-wheels:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            target: aarch64-apple-darwin
+            dist: macos-arm64
+          - os: macos-15-intel
+            target: x86_64-apple-darwin
+            dist: macos-x86_64
+          - os: windows-2022
+            target: x86_64-pc-windows-msvc
+            dist: windows-x86_64
+          - os: windows-11-arm
+            target: aarch64-pc-windows-msvc
+            dist: windows-arm64
+    steps:
+      - uses: actions/checkout@v4
+      - uses: PyO3/maturin-action@v1
+        with:
+          target: ${{ matrix.target }}
+          args: --release --out dist
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Smoke the wheel
+        shell: bash
+        run: |
+          python3 -m pip install dist/*.whl
+          python3 tests/test_python_parity.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-${{ matrix.dist }}
+          path: dist/*.whl
+          if-no-files-found: error

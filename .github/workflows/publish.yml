@@ -1,0 +1,57 @@
+name: Publish to PyPI
+
+# Trusted publishing (OIDC): requires the owner-side pending-publisher
+# registration on pypi.org — project name `ceradoc`, owner `ceradoc`,
+# repository `ceradoc-py`, workflow `publish.yml`, environment `pypi`.
+#
+# Wheels only: the extension is built for every supported platform by
+# wheels.yml. The audit job installs the PUBLISHED release from PyPI and
+# replays the parity corpus through it.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  wheels:
+    uses: ./.github/workflows/wheels.yml
+
+  publish:
+    needs: wheels
+    if: ${{ !cancelled() && needs.wheels.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: wheels-*
+          path: dist
+          merge-multiple: true
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  audit:
+    needs: publish
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, macos-15, windows-2022]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the PUBLISHED release from PyPI
+        shell: bash
+        run: |
+          for attempt in $(seq 1 12); do
+            python3 -m pip install --upgrade --no-cache-dir ceradoc && break
+            echo "attempt $attempt: not visible yet; retrying"
+            sleep 15
+          done
+      - name: Replay the parity corpus through the published wheel
+        run: python3 tests/test_python_parity.py
