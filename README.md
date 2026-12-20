@@ -1,12 +1,88 @@
-# ceradoc-py
+# ceradoc
 
-Python binding for the Ceradoc Rust engine (`ceradoc-rs`), built with pyo3
-and maturin as the `ceradoc` distribution.
+Python binding for the Ceradoc document engine. It wraps the shared
+`ceradoc-rs` Rust core through pyo3, exposing sealed-PARG AsciiDoc and
+Markdown parsing, CoreModel hub transforms, serialization, and byte-exact
+document conversion.
+
+The package is published to PyPI as `ceradoc`, with precompiled wheels for
+Linux, macOS, and Windows; no Rust toolchain is needed to install. The other
+bindings are [`ceradoc-ruby`](https://github.com/ceradoc/ceradoc-ruby),
+[`ceradoc-rs`](https://github.com/ceradoc/ceradoc-rs), and
+[`ceradoc-ts`](https://github.com/ceradoc/ceradoc-ts).
+
+## Install
+
+```bash
+pip install ceradoc
+```
+
+## Quick start
+
+`Ceradoc()` loads the sealed AsciiDoc grammar artifact bundled with the
+package, so there is nothing else to install or download:
 
 ```python
+import json
 import ceradoc
 
-artifact = open("grammar/ceradoc-adoc.artifact.json", encoding="utf-8").read()
-core = ceradoc.Ceradoc(artifact)
-print(core.convert_asciidoc_to_markdown("= Title\n\nhello\n"))
+engine = ceradoc.Ceradoc()
+
+# AsciiDoc -> CoreModel hub (JSON text)
+core_json = engine.parse_to_core("= Title\n\nHello *world*.\n")
+core = json.loads(core_json)
+print(core["type"])  # "DocumentElement"
+
+# AsciiDoc -> Markdown bytes-in/bytes-out
+markdown = engine.convert_asciidoc_to_markdown("= Title\n\nHello *world*.\n")
+print(markdown)  # "# Title\n\nHello *world*."
+
+# Markdown -> CoreModel and back to Markdown
+md_model_json = engine.parse_markdown(markdown)
+md_core_json = engine.parse_markdown_to_core(markdown)
+print(engine.serialize_core_to_markdown(md_core_json) == markdown)
 ```
+
+JSON text is the wire between Python and the Rust engine; use `json.loads()`
+on model-returning calls and `json.dumps()` when passing models back. To pin a
+different sealed grammar artifact, pass its text explicitly:
+`ceradoc.Ceradoc(artifact_json)`. The engine verifies the artifact checksum
+before running.
+
+## API
+
+`ceradoc.Ceradoc(artifact_json=None)` (`Ceradoc()` uses the bundled AsciiDoc
+artifact):
+
+| Method | Input | Output |
+| --- | --- | --- |
+| `parse_shape(entry, input)` | grammar entry + source text | raw capture tree JSON |
+| `parse(entry, input)` | grammar entry + source text | inflated format model JSON |
+| `parse_to_core(input)` | AsciiDoc text | CoreModel hub JSON |
+| `to_adoc(input)` | AsciiDoc text | AsciiDoc text |
+| `serialize_core_to_adoc(core_json)` | CoreModel JSON | AsciiDoc text |
+| `serialize_core_to_asciidoc(core_json)` | CoreModel JSON | AsciiDoc text (artifact-free) |
+| `convert_asciidoc_to_markdown(input)` | AsciiDoc text | Markdown text |
+| `parse_markdown(input)` | Markdown text | Markdown format-model JSON |
+| `parse_markdown_to_core(input)` | Markdown text | CoreModel hub JSON |
+| `markdown_to_core(format_model_json)` | Markdown format-model JSON | CoreModel hub JSON |
+| `markdown_from_core(core_json)` | CoreModel hub JSON | Markdown format-model JSON |
+| `serialize_markdown(format_model_json)` | Markdown format-model JSON | Markdown text |
+| `serialize_core_to_markdown(core_json)` | CoreModel hub JSON | Markdown text |
+| `convert_markdown_to_asciidoc(input)` | Markdown text | AsciiDoc text |
+
+All methods raise `ValueError` on invalid input or artifact/engine errors.
+
+## Development
+
+```bash
+maturin develop            # build and install the extension into the active venv
+python tests/test_python_parity.py
+maturin build --release    # build wheels
+```
+
+The parity suite runs the sealed AsciiDoc and Markdown vectors (raw trees,
+inflated format models, CoreModel transforms, and serialization) through the
+Python extension and asserts identical output to the Ruby-generated fixtures.
+CI builds wheels on Linux, macOS, and Windows and can publish them to PyPI via
+trusted publishing.
