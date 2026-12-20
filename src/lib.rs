@@ -1,8 +1,6 @@
 //! The Python projection: pyo3 binding over the ceradoc-rs engine.
 //! The wire is JSON text, mirroring the WASM lane.
 
-#[cfg(feature = "python")]
-mod imp {
     use pyo3::exceptions::PyValueError;
     use pyo3::prelude::*;
 
@@ -79,4 +77,3 @@ mod imp {
         m.add_class::<Ceradoc>()?;
         Ok(())
     }
-}
