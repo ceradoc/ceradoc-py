@@ -182,6 +182,29 @@ def main() -> int:
         )
         return 1
     print(f"Python Markdown parity OK: {len(md_files)}/{len(md_files)} vectors")
+
+    md_to_adoc_expected = json.loads(
+        (fixtures_dir / "markdown_to_asciidoc_expected.json").read_text(encoding="utf-8")
+    )
+    conversion_failures = []
+    for rel, want in sorted(md_to_adoc_expected.items()):
+        input_text = (md_hub_root / f"{rel}.input").read_text(encoding="utf-8")
+        try:
+            if core.convert_markdown_to_asciidoc(input_text) != want:
+                conversion_failures.append(f"{rel}: convert_markdown_to_asciidoc differs")
+        except Exception as exc:  # pragma: no cover
+            conversion_failures.append(f"{rel}: {exc}")
+    if conversion_failures:
+        print(
+            f"Python Markdown -> AsciiDoc parity FAILED: {len(conversion_failures)}: "
+            f"{conversion_failures[:10]}",
+            file=sys.stderr,
+        )
+        return 1
+    print(
+        f"Python Markdown -> AsciiDoc parity OK: "
+        f"{len(md_to_adoc_expected)}/{len(md_to_adoc_expected)} vectors"
+    )
     return 0
 
 
