@@ -29,13 +29,13 @@ import ceradoc
 engine = ceradoc.Ceradoc()
 
 # AsciiDoc -> CoreModel hub (JSON text)
-core_json = engine.parse_to_core("= Title\n\nHello *world*.\n")
+core_json = engine.parse_to_core("= Title\n\nHello world.\n")
 core = json.loads(core_json)
 print(core["type"])  # "DocumentElement"
 
 # AsciiDoc -> Markdown bytes-in/bytes-out
-markdown = engine.convert_asciidoc_to_markdown("= Title\n\nHello *world*.\n")
-print(markdown)  # "# Title\n\nHello *world*."
+markdown = engine.convert_asciidoc_to_markdown("= Title\n\nHello world.\n")
+print(markdown)  # "# Title\n\n\n\nHello world."
 
 # Markdown -> format model / CoreModel -> Markdown text
 source = "# Title\n\nHello world.\n"
