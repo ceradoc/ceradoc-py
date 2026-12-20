@@ -29,7 +29,10 @@ def normalize_terminals(value):
 
 def main() -> int:
     artifact_text = ARTIFACT_PATH.read_text(encoding="utf-8")
-    core = ceradoc.Ceradoc(artifact_text)
+    core = ceradoc.Ceradoc()
+    assert core.parse_to_core("= T\n\nbody\n") == ceradoc.Ceradoc(artifact_text).parse_to_core(
+        "= T\n\nbody\n"
+    )
 
     inputs = sorted(FIXTURES_DIR.glob("*.input.adoc"))
     assert len(inputs) > 100, f"expected > 100 fixtures, found {len(inputs)}"
@@ -129,6 +132,79 @@ def main() -> int:
         )
         return 1
     print(f"Python full-pipeline parity OK: {len(hub_files)}/{len(hub_files)} AsciiDoc vectors")
+
+    # Markdown parity: parse, transforms, and serialization through the
+    # shared Rust engine against the sealed vector fixtures.
+    md_vectors_root = CRATE_ROOT / "roundtrip" / "vectors" / "markdown"
+    md_format_root = md_vectors_root / "format-model"
+    md_hub_root = md_vectors_root / "hub"
+    md_files = sorted(md_format_root.rglob("*.json"))
+    assert len(md_files) == 239, f"expected 239 markdown vectors, found {len(md_files)}"
+    md_serialized = json.loads(
+        (fixtures_dir / "markdown_serialized.json").read_text(encoding="utf-8")
+    )
+    md_from_core_expected = json.loads(
+        (fixtures_dir / "markdown_from_core.json").read_text(encoding="utf-8")
+    )
+    md_failures = []
+    for md_path in md_files:
+        rel = md_path.relative_to(md_format_root).as_posix()
+        input_text = md_path.with_suffix(".input").read_text(encoding="utf-8")
+        expected_model = json.loads(md_path.read_text(encoding="utf-8"))
+        hub_path = md_hub_root / rel
+        expected_hub = json.loads(hub_path.read_text(encoding="utf-8"))
+        try:
+            if json.loads(core.parse_markdown(input_text)) != expected_model:
+                md_failures.append(f"{rel}: parse_markdown differs")
+                continue
+            if json.loads(core.parse_markdown_to_core(input_text)) != expected_hub:
+                md_failures.append(f"{rel}: parse_markdown_to_core differs")
+                continue
+            if json.loads(core.markdown_to_core(json.dumps(expected_model))) != expected_hub:
+                md_failures.append(f"{rel}: markdown_to_core differs")
+                continue
+            from_core_json = core.markdown_from_core(json.dumps(expected_hub))
+            if json.loads(from_core_json) != md_from_core_expected[rel]:
+                md_failures.append(f"{rel}: markdown_from_core differs")
+                continue
+            if core.serialize_markdown(json.dumps(expected_model)) != md_serialized[rel]:
+                md_failures.append(f"{rel}: serialize_markdown differs")
+                continue
+            if core.serialize_core_to_markdown(json.dumps(expected_hub)) != core.serialize_markdown(from_core_json):
+                md_failures.append(f"{rel}: serialize_core_to_markdown differs")
+        except Exception as exc:  # pragma: no cover
+            md_failures.append(f"{rel}: {exc}")
+    if md_failures:
+        print(
+            f"Python Markdown parity FAILED: {len(md_failures)} divergences: "
+            f"{md_failures[:10]}",
+            file=sys.stderr,
+        )
+        return 1
+    print(f"Python Markdown parity OK: {len(md_files)}/{len(md_files)} vectors")
+
+    md_to_adoc_expected = json.loads(
+        (fixtures_dir / "markdown_to_asciidoc_expected.json").read_text(encoding="utf-8")
+    )
+    conversion_failures = []
+    for rel, want in sorted(md_to_adoc_expected.items()):
+        input_text = (md_hub_root / f"{rel}.input").read_text(encoding="utf-8")
+        try:
+            if core.convert_markdown_to_asciidoc(input_text) != want:
+                conversion_failures.append(f"{rel}: convert_markdown_to_asciidoc differs")
+        except Exception as exc:  # pragma: no cover
+            conversion_failures.append(f"{rel}: {exc}")
+    if conversion_failures:
+        print(
+            f"Python Markdown -> AsciiDoc parity FAILED: {len(conversion_failures)}: "
+            f"{conversion_failures[:10]}",
+            file=sys.stderr,
+        )
+        return 1
+    print(
+        f"Python Markdown -> AsciiDoc parity OK: "
+        f"{len(md_to_adoc_expected)}/{len(md_to_adoc_expected)} vectors"
+    )
     return 0
 
 

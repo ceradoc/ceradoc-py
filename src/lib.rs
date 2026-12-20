@@ -1,79 +1,140 @@
 //! The Python projection: pyo3 binding over the ceradoc-rs engine.
-//! The wire is JSON text, mirroring the WASM lane.
+//! The wire between Python and Rust is JSON text, mirroring the WASM lane.
 
-    use pyo3::exceptions::PyValueError;
-    use pyo3::prelude::*;
+use pyo3::exceptions::PyValueError;
+use pyo3::prelude::*;
+use serde_json::Value;
 
-    /// A sealed artifact loaded once; parse from any entry.
-    #[pyclass]
-    struct Ceradoc {
-        artifact: String,
-    }
+/// The sealed AsciiDoc artifact shipped with the package; used when no
+/// artifact text is supplied to `Ceradoc()`.
+const DEFAULT_ADOC_ARTIFACT: &str = include_str!("../grammar/ceradoc-adoc.artifact.json");
 
-    #[pymethods]
-    impl Ceradoc {
-        /// Load a sealed artifact's JSON text (the original sealed
-        /// bytes — the engine verifies the byte checksum).
-        #[new]
-        fn new(artifact_json: String) -> Self {
-            Self { artifact: artifact_json }
-        }
+fn parse_json(text: &str, what: &str) -> PyResult<Value> {
+    serde_json::from_str(text).map_err(|e| PyValueError::new_err(format!("{what} json: {e}")))
+}
 
-        /// Parse + inflate through the embedded model-bindings table;
-        /// returns the inflated tree as JSON text.
-        fn parse(&self, entry: &str, input: &str) -> PyResult<String> {
-            let value = ceradoc_core::parse(&self.artifact, entry, input)
-                .map_err(PyValueError::new_err)?;
-            serde_json::to_string(&value).map_err(|e| PyValueError::new_err(e.to_string()))
-        }
+fn to_json(value: &Value) -> PyResult<String> {
+    serde_json::to_string(value).map_err(|e| PyValueError::new_err(e.to_string()))
+}
 
-        /// Parse AsciiDoc input to the CoreModel hub JSON.
-        fn parse_to_core(&self, input: &str) -> PyResult<String> {
-            let engine = ceradoc_core::Engine::new(&self.artifact)
-                .map_err(PyValueError::new_err)?;
-            let value = engine
-                .parse_to_core(input)
-                .map_err(PyValueError::new_err)?;
-            serde_json::to_string(&value).map_err(|e| PyValueError::new_err(e.to_string()))
-        }
+/// A sealed artifact loaded once; parse from any entry.
+#[pyclass]
+struct Ceradoc {
+    artifact: String,
+}
 
-        /// Parse AsciiDoc input to CoreModel and serialize back to AsciiDoc.
-        fn to_adoc(&self, input: &str) -> PyResult<String> {
-            let engine = ceradoc_core::Engine::new(&self.artifact)
-                .map_err(PyValueError::new_err)?;
-            engine.to_adoc(input).map_err(PyValueError::new_err)
-        }
-
-        /// Serialize CoreModel hub JSON text to AsciiDoc text.
-        fn serialize_core_to_adoc(&self, core_json: &str) -> PyResult<String> {
-            let engine = ceradoc_core::Engine::new(&self.artifact)
-                .map_err(PyValueError::new_err)?;
-            let core: serde_json::Value =
-                serde_json::from_str(core_json).map_err(|e| PyValueError::new_err(e.to_string()))?;
-            engine
-                .serialize_core_to_adoc(&core)
-                .map_err(PyValueError::new_err)
-        }
-
-        /// AsciiDoc -> Markdown bytes-in/bytes-out conversion.
-        fn convert_asciidoc_to_markdown(&self, input: &str) -> PyResult<String> {
-            let engine = ceradoc_core::Engine::new(&self.artifact)
-                .map_err(PyValueError::new_err)?;
-            engine
-                .convert_asciidoc_to_markdown(input)
-                .map_err(PyValueError::new_err)
-        }
-
-        /// The raw capture tree as JSON text.
-        fn parse_shape(&self, entry: &str, input: &str) -> PyResult<String> {
-            let value = ceradoc_core::parse_shape(&self.artifact, entry, input)
-                .map_err(PyValueError::new_err)?;
-            serde_json::to_string(&value).map_err(|e| PyValueError::new_err(e.to_string()))
+#[pymethods]
+impl Ceradoc {
+    /// Load a sealed artifact's JSON text (the original sealed
+    /// bytes — the engine verifies the byte checksum). When omitted, the
+    /// bundled sealed AsciiDoc artifact is used.
+    #[new]
+    #[pyo3(signature = (artifact_json=None))]
+    fn new(artifact_json: Option<String>) -> Self {
+        Self {
+            artifact: artifact_json
+                .unwrap_or_else(|| DEFAULT_ADOC_ARTIFACT.replace("\r\n", "\n")),
         }
     }
 
-    #[pymodule]
-    fn ceradoc(m: &Bound<'_, PyModule>) -> PyResult<()> {
-        m.add_class::<Ceradoc>()?;
-        Ok(())
+    /// Parse + inflate through the embedded model-bindings table;
+    /// returns the inflated tree as JSON text.
+    fn parse(&self, entry: &str, input: &str) -> PyResult<String> {
+        let value =
+            ceradoc_core::parse(&self.artifact, entry, input).map_err(PyValueError::new_err)?;
+        to_json(&value)
     }
+
+    /// The raw capture tree as JSON text (the GrammarBackend surface).
+    fn parse_shape(&self, entry: &str, input: &str) -> PyResult<String> {
+        let value =
+            ceradoc_core::parse_shape(&self.artifact, entry, input).map_err(PyValueError::new_err)?;
+        to_json(&value)
+    }
+
+    /// Parse AsciiDoc input to the CoreModel hub JSON.
+    fn parse_to_core(&self, input: &str) -> PyResult<String> {
+        let engine = ceradoc_core::Engine::new(&self.artifact).map_err(PyValueError::new_err)?;
+        let value = engine.parse_to_core(input).map_err(PyValueError::new_err)?;
+        to_json(&value)
+    }
+
+    /// Parse AsciiDoc input to CoreModel and serialize back to AsciiDoc.
+    fn to_adoc(&self, input: &str) -> PyResult<String> {
+        let engine = ceradoc_core::Engine::new(&self.artifact).map_err(PyValueError::new_err)?;
+        engine.to_adoc(input).map_err(PyValueError::new_err)
+    }
+
+    /// Serialize CoreModel hub JSON text to AsciiDoc text.
+    fn serialize_core_to_adoc(&self, core_json: &str) -> PyResult<String> {
+        let engine = ceradoc_core::Engine::new(&self.artifact).map_err(PyValueError::new_err)?;
+        let core = parse_json(core_json, "core")?;
+        engine
+            .serialize_core_to_adoc(&core)
+            .map_err(PyValueError::new_err)
+    }
+
+    /// Serialize CoreModel hub JSON text to AsciiDoc text without an artifact.
+    fn serialize_core_to_asciidoc(&self, core_json: &str) -> PyResult<String> {
+        let core = parse_json(core_json, "core")?;
+        ceradoc_core::adoc_serialize::adoc_to_adoc(&core).map_err(PyValueError::new_err)
+    }
+
+    /// AsciiDoc -> Markdown bytes-in/bytes-out conversion.
+    fn convert_asciidoc_to_markdown(&self, input: &str) -> PyResult<String> {
+        let engine = ceradoc_core::Engine::new(&self.artifact).map_err(PyValueError::new_err)?;
+        engine
+            .convert_asciidoc_to_markdown(input)
+            .map_err(PyValueError::new_err)
+    }
+
+    /// Parse Markdown input into the Markdown format-model JSON.
+    fn parse_markdown(&self, input: &str) -> PyResult<String> {
+        to_json(&ceradoc_core::parse_markdown(input).map_err(PyValueError::new_err)?)
+    }
+
+    /// Parse Markdown input directly to the CoreModel hub JSON.
+    fn parse_markdown_to_core(&self, input: &str) -> PyResult<String> {
+        let format_model = ceradoc_core::parse_markdown(input).map_err(PyValueError::new_err)?;
+        let core = ceradoc_core::md_to_core(&format_model).map_err(PyValueError::new_err)?;
+        to_json(&core)
+    }
+
+    /// Transform Markdown format-model JSON to the CoreModel hub JSON.
+    fn markdown_to_core(&self, format_model_json: &str) -> PyResult<String> {
+        let format_model = parse_json(format_model_json, "markdown format model")?;
+        to_json(&ceradoc_core::md_to_core(&format_model).map_err(PyValueError::new_err)?)
+    }
+
+    /// Transform CoreModel hub JSON to the Markdown format-model JSON.
+    fn markdown_from_core(&self, core_json: &str) -> PyResult<String> {
+        let core = parse_json(core_json, "core")?;
+        to_json(&ceradoc_core::md_from_core(&core).map_err(PyValueError::new_err)?)
+    }
+
+    /// Serialize Markdown format-model JSON to Markdown text.
+    fn serialize_markdown(&self, format_model_json: &str) -> PyResult<String> {
+        let format_model = parse_json(format_model_json, "markdown format model")?;
+        ceradoc_core::serialize_md_model(&format_model).map_err(PyValueError::new_err)
+    }
+
+    /// Serialize CoreModel hub JSON to Markdown text.
+    fn serialize_core_to_markdown(&self, core_json: &str) -> PyResult<String> {
+        let core = parse_json(core_json, "core")?;
+        let format_model = ceradoc_core::md_from_core(&core).map_err(PyValueError::new_err)?;
+        ceradoc_core::serialize_md_model(&format_model).map_err(PyValueError::new_err)
+    }
+
+    /// Markdown -> AsciiDoc bytes-in/bytes-out conversion.
+    fn convert_markdown_to_asciidoc(&self, input: &str) -> PyResult<String> {
+        let format_model = ceradoc_core::parse_markdown(input).map_err(PyValueError::new_err)?;
+        let core = ceradoc_core::md_to_core(&format_model).map_err(PyValueError::new_err)?;
+        ceradoc_core::adoc_serialize::adoc_to_adoc(&core).map_err(PyValueError::new_err)
+    }
+}
+
+#[pymodule]
+fn ceradoc(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.add_class::<Ceradoc>()?;
+    Ok(())
+}
