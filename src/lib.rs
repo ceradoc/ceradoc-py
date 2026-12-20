@@ -32,7 +32,8 @@ impl Ceradoc {
     #[pyo3(signature = (artifact_json=None))]
     fn new(artifact_json: Option<String>) -> Self {
         Self {
-            artifact: artifact_json.unwrap_or_else(|| DEFAULT_ADOC_ARTIFACT.to_owned()),
+            artifact: artifact_json
+                .unwrap_or_else(|| DEFAULT_ADOC_ARTIFACT.replace("\r\n", "\n")),
         }
     }
 
