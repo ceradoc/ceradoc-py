@@ -37,10 +37,12 @@ print(core["type"])  # "DocumentElement"
 markdown = engine.convert_asciidoc_to_markdown("= Title\n\nHello *world*.\n")
 print(markdown)  # "# Title\n\nHello *world*."
 
-# Markdown -> CoreModel and back to Markdown
-md_model_json = engine.parse_markdown(markdown)
-md_core_json = engine.parse_markdown_to_core(markdown)
-print(engine.serialize_core_to_markdown(md_core_json) == markdown)
+# Markdown -> format model / CoreModel -> Markdown text
+source = "# Title\n\nHello world.\n"
+md_model_json = engine.parse_markdown(source)
+md_core_json = engine.parse_markdown_to_core(source)
+print(engine.serialize_markdown(md_model_json))
+print(engine.serialize_core_to_markdown(md_core_json))
 ```
 
 JSON text is the wire between Python and the Rust engine; use `json.loads()`
