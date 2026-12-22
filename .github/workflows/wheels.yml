@@ -5,7 +5,7 @@ name: Wheels
 # against the parity suite.
 #
 # macOS ships one universal2 wheel (arm64 + x86_64). Linux GNU wheels target
-# manylinux2014, Linux musl wheels target musllinux_1_2, and Windows ships
+# manylinux_2_28, Linux musl wheels target musllinux_1_2, and Windows ships
 # win32, win_amd64, and win_arm64 wheels.
 
 on:
@@ -39,13 +39,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # Linux GNU (manylinux2014) — maturin's manylinux cover.
-          - { os: ubuntu-22.04, target: x86_64-unknown-linux-gnu, manylinux: '2014', dist: manylinux-x86_64, python_arch: host }
-          - { os: ubuntu-22.04, target: i686-unknown-linux-gnu, manylinux: '2014', dist: manylinux-i686, python_arch: host }
-          - { os: ubuntu-22.04, target: aarch64-unknown-linux-gnu, manylinux: '2014', dist: manylinux-aarch64, python_arch: host }
-          - { os: ubuntu-22.04, target: armv7-unknown-linux-gnueabihf, manylinux: '2014', dist: manylinux-armv7l, python_arch: host }
-          - { os: ubuntu-22.04, target: powerpc64le-unknown-linux-gnu, manylinux: '2014', dist: manylinux-ppc64le, python_arch: host }
-          - { os: ubuntu-22.04, target: s390x-unknown-linux-gnu, manylinux: '2014', dist: manylinux-s390x, python_arch: host }
+          # Linux GNU (manylinux_2_28) — maturin's manylinux cover.
+          - { os: ubuntu-22.04, target: x86_64-unknown-linux-gnu, manylinux: '2_28', dist: manylinux-x86_64, python_arch: host }
+          - { os: ubuntu-22.04, target: i686-unknown-linux-gnu, manylinux: '2_28', dist: manylinux-i686, python_arch: host }
+          - { os: ubuntu-22.04, target: aarch64-unknown-linux-gnu, manylinux: '2_28', dist: manylinux-aarch64, python_arch: host }
+          - { os: ubuntu-22.04, target: armv7-unknown-linux-gnueabihf, manylinux: '2_28', dist: manylinux-armv7l, python_arch: host }
+          - { os: ubuntu-22.04, target: powerpc64le-unknown-linux-gnu, manylinux: '2_28', dist: manylinux-ppc64le, python_arch: host }
+          - { os: ubuntu-22.04, target: s390x-unknown-linux-gnu, manylinux: '2_28', dist: manylinux-s390x, python_arch: host }
           # Linux musl (musllinux_1_2).
           - { os: ubuntu-22.04, target: x86_64-unknown-linux-musl, manylinux: musllinux_1_2, dist: musllinux-x86_64, python_arch: host }
           - { os: ubuntu-22.04, target: i686-unknown-linux-musl, manylinux: musllinux_1_2, dist: musllinux-i686, python_arch: host }
