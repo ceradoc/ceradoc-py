@@ -11,7 +11,7 @@ Rust toolchain needed to install:
 - **macOS:** universal2 (x86_64 + arm64)
 - **Linux manylinux_2_28:** x86_64, aarch64, armv7l, i686, ppc64le, s390x
 - **Linux musllinux_1_2:** x86_64, aarch64, armv7l, i686
-- **Windows:** win32, win_amd64, win_arm64
+- **Windows:** win_amd64, win_arm64
 
 The other bindings are [`ceradoc-ruby`](https://github.com/ceradoc/ceradoc-ruby),
 [`ceradoc-rs`](https://github.com/ceradoc/ceradoc-rs), and
