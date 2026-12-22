@@ -6,7 +6,7 @@ name: Wheels
 #
 # macOS ships one universal2 wheel (arm64 + x86_64). Linux GNU wheels target
 # manylinux_2_28, Linux musl wheels target musllinux_1_2, and Windows ships
-# win32, win_amd64, and win_arm64 wheels.
+# win_amd64 and win_arm64 wheels.
 
 on:
   workflow_dispatch:
@@ -53,9 +53,10 @@ jobs:
           - { os: ubuntu-22.04, target: armv7-unknown-linux-musleabihf, manylinux: musllinux_1_2, dist: musllinux-armv7l, python_arch: host }
           # macOS universal2 (arm64 + x86_64 in one wheel).
           - { os: macos-15, target: universal2-apple-darwin, dist: macos-universal, python_arch: host }
-          # Windows (MSVC): win32, win_amd64, win_arm64.
+          # Windows (MSVC): win_amd64, win_arm64. win32 is omitted until
+          # the bundled yeptris engine drops its 64-bit _BitScanForward64
+          # intrinsic on MSVC i686.
           - { os: windows-2022, target: x86_64-pc-windows-msvc, python_arch: x64, dist: win-amd64 }
-          - { os: windows-2022, target: i686-pc-windows-msvc, python_arch: x86, dist: win-x86 }
           - { os: windows-11-arm, target: aarch64-pc-windows-msvc, python_arch: arm64, dist: win-arm64 }
     steps:
       - uses: actions/checkout@v4
