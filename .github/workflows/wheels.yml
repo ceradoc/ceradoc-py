@@ -1,7 +1,12 @@
 name: Wheels
 
-# Builds precompiled Python wheels for the `ceradoc` distribution on
-# native runners and smoke-tests each wheel against the parity suite.
+# Builds precompiled Python wheels for the `ceradoc` distribution across the
+# full supported platform matrix and smoke-tests every installable wheel
+# against the parity suite.
+#
+# macOS ships one universal2 wheel (arm64 + x86_64). Linux GNU wheels target
+# manylinux2014, Linux musl wheels target musllinux_1_2, and Windows ships
+# win32, win_amd64, and win_arm64 wheels.
 
 on:
   workflow_dispatch:
@@ -22,75 +27,135 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: wheels-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  linux-wheels:
+  build:
+    name: Build ${{ matrix.dist }} wheel
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-22.04
-            target: x86_64-unknown-linux-gnu
-            dist: linux-x86_64
-          - os: ubuntu-22.04-arm
-            target: aarch64-unknown-linux-gnu
-            dist: linux-aarch64
+          # Linux GNU (manylinux2014) — maturin's manylinux cover.
+          - { os: ubuntu-22.04, target: x86_64-unknown-linux-gnu, manylinux: '2014', dist: manylinux-x86_64, python_arch: host }
+          - { os: ubuntu-22.04, target: i686-unknown-linux-gnu, manylinux: '2014', dist: manylinux-i686, python_arch: host }
+          - { os: ubuntu-22.04, target: aarch64-unknown-linux-gnu, manylinux: '2014', dist: manylinux-aarch64, python_arch: host }
+          - { os: ubuntu-22.04, target: armv7-unknown-linux-gnueabihf, manylinux: '2014', dist: manylinux-armv7l, python_arch: host }
+          - { os: ubuntu-22.04, target: powerpc64le-unknown-linux-gnu, manylinux: '2014', dist: manylinux-ppc64le, python_arch: host }
+          - { os: ubuntu-22.04, target: s390x-unknown-linux-gnu, manylinux: '2014', dist: manylinux-s390x, python_arch: host }
+          # Linux musl (musllinux_1_2).
+          - { os: ubuntu-22.04, target: x86_64-unknown-linux-musl, manylinux: musllinux_1_2, dist: musllinux-x86_64, python_arch: host }
+          - { os: ubuntu-22.04, target: i686-unknown-linux-musl, manylinux: musllinux_1_2, dist: musllinux-i686, python_arch: host }
+          - { os: ubuntu-22.04, target: aarch64-unknown-linux-musl, manylinux: musllinux_1_2, dist: musllinux-aarch64, python_arch: host }
+          - { os: ubuntu-22.04, target: armv7-unknown-linux-musleabihf, manylinux: musllinux_1_2, dist: musllinux-armv7l, python_arch: host }
+          # macOS universal2 (arm64 + x86_64 in one wheel).
+          - { os: macos-15, target: universal2-apple-darwin, dist: macos-universal, python_arch: host }
+          # Windows (MSVC): win32, win_amd64, win_arm64.
+          - { os: windows-2022, target: x86_64-pc-windows-msvc, python_arch: x64, dist: win-amd64 }
+          - { os: windows-2022, target: i686-pc-windows-msvc, python_arch: x86, dist: win-x86 }
+          - { os: windows-11-arm, target: aarch64-pc-windows-msvc, python_arch: arm64, dist: win-arm64 }
     steps:
       - uses: actions/checkout@v4
-      - uses: PyO3/maturin-action@v1
-        with:
-          target: ${{ matrix.target }}
-          manylinux: auto
-          args: --release --out dist
+
       - uses: actions/setup-python@v5
+        if: matrix.python_arch == 'host'
         with:
           python-version: '3.12'
-      - name: Smoke the wheel
-        run: |
-          python3 tests/check_wheel.py
-          python3 -m pip install dist/*.whl
-          python3 tests/test_python_parity.py
+
+      - uses: actions/setup-python@v5
+        if: matrix.python_arch != 'host'
+        with:
+          python-version: '3.12'
+          architecture: ${{ matrix.python_arch }}
+
+      - name: Build wheel
+        uses: PyO3/maturin-action@v1
+        with:
+          target: ${{ matrix.target }}
+          manylinux: ${{ matrix.manylinux }}
+          args: --release --out dist
+
+      - name: Check wheel contents
+        shell: bash
+        run: python3 tests/check_wheel.py
+
       - uses: actions/upload-artifact@v4
         with:
           name: wheels-${{ matrix.dist }}
           path: dist/*.whl
           if-no-files-found: error
 
-  native-wheels:
-    runs-on: ${{ matrix.os }}
+  smoke:
+    name: Smoke (${{ matrix.name }})
+    needs: build
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        shell: bash
     strategy:
       fail-fast: false
       matrix:
         include:
-          - os: macos-15
-            target: aarch64-apple-darwin
-            dist: macos-arm64
-          - os: macos-15-intel
-            target: x86_64-apple-darwin
-            dist: macos-x86_64
-          - os: windows-2022
-            target: x86_64-pc-windows-msvc
-            dist: windows-x86_64
-          - os: windows-11-arm
-            target: aarch64-pc-windows-msvc
-            dist: windows-arm64
+          - { name: manylinux-x86_64, runner: ubuntu-22.04, artifact: wheels-manylinux-x86_64, arch: host }
+          - { name: manylinux-aarch64, runner: ubuntu-22.04-arm, artifact: wheels-manylinux-aarch64, arch: host }
+          - { name: macos-arm64, runner: macos-15, artifact: wheels-macos-universal, arch: host }
+          - { name: macos-x86_64, runner: macos-15-intel, artifact: wheels-macos-universal, arch: host }
+          - { name: windows-x64, runner: windows-2022, artifact: wheels-win-amd64, arch: x64 }
+          - { name: windows-arm64, runner: windows-11-arm, artifact: wheels-win-arm64, arch: arm64 }
     steps:
       - uses: actions/checkout@v4
-      - uses: PyO3/maturin-action@v1
-        with:
-          target: ${{ matrix.target }}
-          args: --release --out dist
+
       - uses: actions/setup-python@v5
+        if: matrix.arch == 'host'
         with:
           python-version: '3.12'
-      - name: Smoke the wheel
-        shell: bash
+
+      - uses: actions/setup-python@v5
+        if: matrix.arch != 'host'
+        with:
+          python-version: '3.12'
+          architecture: ${{ matrix.arch }}
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: dist
+
+      - name: Install the wheel
         run: |
           python3 tests/check_wheel.py
+          python3 -m pip install --upgrade pip
           python3 -m pip install dist/*.whl
-          python3 tests/test_python_parity.py
-      - uses: actions/upload-artifact@v4
+
+      - name: Replay the parity corpus
+        run: python3 tests/test_python_parity.py
+
+  smoke-musl:
+    name: Smoke (${{ matrix.name }})
+    needs: build
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: musllinux-x86_64, runner: ubuntu-22.04, artifact: wheels-musllinux-x86_64 }
+          - { name: musllinux-aarch64, runner: ubuntu-22.04-arm, artifact: wheels-musllinux-aarch64 }
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
         with:
-          name: wheels-${{ matrix.dist }}
-          path: dist/*.whl
-          if-no-files-found: error
+          name: ${{ matrix.artifact }}
+          path: dist
+
+      - name: Install and test inside Alpine
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE":/io -w /io alpine:3.20 sh -c '
+            apk add -q python3 py3-pip &&
+            python3 tests/check_wheel.py &&
+            PIP_BREAK_SYSTEM_PACKAGES=1 pip3 install -q dist/*.whl &&
+            python3 tests/test_python_parity.py
+          '

@@ -5,9 +5,15 @@ Python binding for the Ceradoc document engine. It wraps the shared
 Markdown parsing, CoreModel hub transforms, serialization, and byte-exact
 document conversion.
 
-The package is published to PyPI as `ceradoc`, with precompiled wheels for
-Linux, macOS, and Windows; no Rust toolchain is needed to install. The other
-bindings are [`ceradoc-ruby`](https://github.com/ceradoc/ceradoc-ruby),
+The package is published to PyPI as `ceradoc`, with precompiled wheels and no
+Rust toolchain needed to install:
+
+- **macOS:** universal2 (x86_64 + arm64)
+- **Linux manylinux2014:** x86_64, aarch64, armv7l, i686, ppc64le, s390x
+- **Linux musllinux_1_2:** x86_64, aarch64, armv7l, i686
+- **Windows:** win32, win_amd64, win_arm64
+
+The other bindings are [`ceradoc-ruby`](https://github.com/ceradoc/ceradoc-ruby),
 [`ceradoc-rs`](https://github.com/ceradoc/ceradoc-rs), and
 [`ceradoc-ts`](https://github.com/ceradoc/ceradoc-ts).
 
@@ -86,5 +92,5 @@ maturin build --release    # build wheels
 The parity suite runs the sealed AsciiDoc and Markdown vectors (raw trees,
 inflated format models, CoreModel transforms, and serialization) through the
 Python extension and asserts identical output to the Ruby-generated fixtures.
-CI builds wheels on Linux, macOS, and Windows and can publish them to PyPI via
+CI builds wheels for every listed platform and can publish them to PyPI via
 trusted publishing.
