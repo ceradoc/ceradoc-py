@@ -1,0 +1,5 @@
+# leptris's runtime AVX2 canary clobbers xmm0 in inline asm; the 32-bit
+# x86 targets need SSE2 enabled before the compiler accepts the clobber.
+[env]
+CFLAGS_i686_unknown_linux_gnu = "-msse2"
+CFLAGS_i686_unknown_linux_musl = "-msse2"
