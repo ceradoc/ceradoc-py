@@ -34,6 +34,25 @@ def main() -> int:
         "= T\n\nbody\n"
     )
 
+    np_core_json = core.parse_to_core(
+        "== title\n\nusing an anchor like <<external-anchor>>, external <<bib,clause=123>>\n"
+    )
+    np_core = json.loads(np_core_json)
+    np_view = json.loads(core.needs_provides(np_core_json))
+    section = next(n for n in np_view["nodes"] if n["id"] == "_title")
+    assert section["needs"] == {
+        "anchors": ["external-anchor"],
+        "bib": [{"id": "bib", "clause": "123"}],
+    }, section["needs"]
+    assert section["provides"] == {
+        "clause": [{"id": "title", "clause": "_title"}]
+    }, section["provides"]
+    node_view = json.loads(
+        core.node_needs_provides(json.dumps(np_core["children"][0]))
+    )
+    assert node_view["needs"] == section["needs"]
+    assert node_view["provides"] == section["provides"]
+
     inputs = sorted(FIXTURES_DIR.glob("*.input.adoc"))
     assert len(inputs) > 100, f"expected > 100 fixtures, found {len(inputs)}"
 
@@ -103,7 +122,7 @@ def main() -> int:
     )
     hub_root = CRATE_ROOT / "roundtrip" / "vectors" / "asciidoc" / "hub"
     hub_files = sorted(hub_root.rglob("*.json"))
-    assert len(hub_files) == 109, f"expected 109 hub vectors, found {len(hub_files)}"
+    assert len(hub_files) == 113, f"expected 113 hub vectors, found {len(hub_files)}"
     pipeline_failures = []
     for hub_path in hub_files:
         rel = hub_path.relative_to(hub_root).as_posix().removesuffix(".json")
@@ -139,7 +158,7 @@ def main() -> int:
     md_format_root = md_vectors_root / "format-model"
     md_hub_root = md_vectors_root / "hub"
     md_files = sorted(md_format_root.rglob("*.json"))
-    assert len(md_files) == 239, f"expected 239 markdown vectors, found {len(md_files)}"
+    assert len(md_files) == 249, f"expected 249 markdown vectors, found {len(md_files)}"
     md_serialized = json.loads(
         (fixtures_dir / "markdown_serialized.json").read_text(encoding="utf-8")
     )

@@ -1,13 +1,13 @@
 {
-  "compiler": "parsanol-ruby 1.8.17.1",
+  "compiler": "parsanol-ruby 1.8.18",
   "asciidoc": {
-    "source_hash": "f4ed61e578455c5b18b92714ceca29d93d65c10bc01c048da54f21cf3a64de97",
-    "semantics_hash": "sha256:9612b8faf256396b098dca20aaeb839753f37d263f7142c74b6ff221f97b50bd",
-    "checksum": "sha256:f8127a6d0b28f1659565eb3aae44c254c84eaa17be70b71472b817fa9b9e9d29"
+    "source_hash": "2807901c63b998ee458044d2ffdaecae4d996ea27506bae3c33c274de234c122",
+    "semantics_hash": "sha256:b8f83b313729cc2ce7d8043f16854a0207775500190892d7b989cf98424e20fb",
+    "checksum": "sha256:6743bcf8672c7e4e22a9a11b0206613037ee7988a0db2f3c7d1f6c0f26e2d6b4"
   },
   "markdown": {
-    "source_hash": "c8854ce2aed64a881e587bbd0ce60b0b04852af0c5295694aa448908fc418378",
-    "semantics_hash": "sha256:ace1d9ad83835517e40a2be6a32d3703e943df30648fd74b52081a6fec1c8baf",
-    "checksum": "sha256:332247f10cc2bc75d41d200896ae787956715149df337f442e9cd756bd0c53ef"
+    "source_hash": "1b4611369e70d64f8078308c24edfdec0e6e6da1f28991d057a14d76c56fbbbf",
+    "semantics_hash": "sha256:da301a2111b1900f5668cacf3131bd02b569162b25db5a8cbabcd081133361c2",
+    "checksum": "sha256:a64ada416e124fe233837e4cfc32a3bea29b5723e2860d33fa6ef4272f0d8820"
   }
 }
