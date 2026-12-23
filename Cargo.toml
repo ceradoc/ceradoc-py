@@ -12,7 +12,7 @@ name = "ceradoc"
 crate-type = ["cdylib"]
 
 [dependencies]
-ceradoc-core = { package = "ceradoc", git = "https://github.com/ceradoc/ceradoc-rs", rev = "d398a543e2e0ee92c8c7a3a1a68e836473516e26" }
+ceradoc-core = { package = "ceradoc", git = "https://github.com/ceradoc/ceradoc-rs", rev = "e1f19d3d9ebe1f6e73c487f170bf27874f0861c8" }
 pyo3 = { version = "0.22", features = ["extension-module", "abi3-py38"] }
 serde_json = "1.0"
 

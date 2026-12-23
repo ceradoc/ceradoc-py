@@ -131,6 +131,18 @@ impl Ceradoc {
         let core = ceradoc_core::md_to_core(&format_model).map_err(PyValueError::new_err)?;
         ceradoc_core::adoc_serialize::adoc_to_adoc(&core).map_err(PyValueError::new_err)
     }
+
+    /// Needs/provides view over CoreModel hub JSON text.
+    fn needs_provides(&self, core_json: &str) -> PyResult<String> {
+        let core = parse_json(core_json, "core")?;
+        to_json(&ceradoc_core::needs_provides(&core))
+    }
+
+    /// Needs/provides view over a single CoreModel node JSON subtree.
+    fn node_needs_provides(&self, node_json: &str) -> PyResult<String> {
+        let node = parse_json(node_json, "node")?;
+        to_json(&ceradoc_core::node_needs_provides(&node))
+    }
 }
 
 #[pymodule]
