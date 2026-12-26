@@ -79,6 +79,30 @@ artifact):
 | `serialize_core_to_markdown(core_json)` | CoreModel hub JSON | Markdown text |
 | `convert_markdown_to_asciidoc(input)` | Markdown text | AsciiDoc text |
 
+The three PARG-backed lanes each parse through their own grammar, so their
+methods build the engine from the artifact bundled for that lane:
+
+| Method | Input | Output |
+| --- | --- | --- |
+| `parse_selagraph(input)` | Selagraph text | Selagraph format-model JSON |
+| `parse_selagraph_to_core(input)` | Selagraph text | CoreModel hub JSON |
+| `serialize_core_to_selagraph(core_json)` | CoreModel JSON | Selagraph text |
+| `convert_selagraph_to_markdown(input)` | Selagraph text | Markdown text |
+| `convert_selagraph_to_asciidoc(input)` | Selagraph text | AsciiDoc text |
+| `convert_selagraph_to_html(input)` | Selagraph text | HTML text |
+| `parse_latex(input)` | LaTeX text | LaTeX format-model JSON |
+| `parse_latex_to_core(input)` | LaTeX text | CoreModel hub JSON |
+| `serialize_core_to_latex(core_json)` | CoreModel JSON | LaTeX text |
+| `convert_latex_to_markdown(input)` | LaTeX text | Markdown text |
+| `convert_latex_to_asciidoc(input)` | LaTeX text | AsciiDoc text |
+| `convert_latex_to_html(input)` | LaTeX text | HTML text |
+| `parse_rst(input)` | reStructuredText text | RST format-model JSON |
+| `parse_rst_to_core(input)` | reStructuredText text | CoreModel hub JSON |
+| `serialize_core_to_rst(core_json)` | CoreModel JSON | reStructuredText text |
+| `convert_rst_to_markdown(input)` | reStructuredText text | Markdown text |
+| `convert_rst_to_asciidoc(input)` | reStructuredText text | AsciiDoc text |
+| `convert_rst_to_html(input)` | reStructuredText text | HTML text |
+
 All methods raise `ValueError` on invalid input or artifact/engine errors.
 
 Module-level conformance helpers (shared with the Rust and TypeScript
