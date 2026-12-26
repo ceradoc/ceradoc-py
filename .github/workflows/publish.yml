@@ -56,4 +56,6 @@ jobs:
             sleep 15
           done
       - name: Replay the parity corpus through the published wheel
-        run: python3 tests/test_python_parity.py
+        run: |
+          python3 tests/test_python_parity.py
+          python3 tests/test_lane_parity.py
