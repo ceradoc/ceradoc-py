@@ -52,7 +52,9 @@ def hub_vectors(lane):
     cases = sorted(root.glob("**/*.json"))
     assert cases, f"no sealed hub vectors under {root}"
     for sealed in cases:
-        case_id = str(sealed.relative_to(root).with_suffix(""))
+        # The fixture keys are POSIX-shaped, so normalize: on Windows the
+        # relative path carries backslashes.
+        case_id = str(sealed.relative_to(root).with_suffix("")).replace("\\", "/")
         source = sealed.with_suffix(".input")
         assert source.exists(), f"{case_id}: sealed hub vector has no .input"
         yield case_id, source.read_text(encoding="utf-8"), sealed.read_text(encoding="utf-8")
