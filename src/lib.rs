@@ -189,7 +189,10 @@ impl Ceradoc {
             .map_err(PyValueError::new_err)
     }
 
-    /// Selagraph -> HTML bytes-in/bytes-out conversion.
+    /// Selagraph -> HTML bytes-in/bytes-out conversion. The engine compiles
+    /// the HTML layer out on Windows, so the method is absent there, exactly
+    /// as in the engine.
+    #[cfg(not(target_os = "windows"))]
     fn convert_selagraph_to_html(&self, input: &str) -> PyResult<String> {
         let engine = selagraph_engine()?;
         engine
@@ -236,7 +239,10 @@ impl Ceradoc {
             .map_err(PyValueError::new_err)
     }
 
-    /// LaTeX -> HTML bytes-in/bytes-out conversion.
+    /// LaTeX -> HTML bytes-in/bytes-out conversion. The engine compiles the
+    /// HTML layer out on Windows, so the method is absent there, exactly as
+    /// in the engine.
+    #[cfg(not(target_os = "windows"))]
     fn convert_latex_to_html(&self, input: &str) -> PyResult<String> {
         let engine = latex_engine()?;
         engine
@@ -283,7 +289,10 @@ impl Ceradoc {
             .map_err(PyValueError::new_err)
     }
 
-    /// reStructuredText -> HTML bytes-in/bytes-out conversion.
+    /// reStructuredText -> HTML bytes-in/bytes-out conversion. The engine
+    /// compiles the HTML layer out on Windows, so the method is absent there,
+    /// exactly as in the engine.
+    #[cfg(not(target_os = "windows"))]
     fn convert_rst_to_html(&self, input: &str) -> PyResult<String> {
         let engine = rst_engine()?;
         engine

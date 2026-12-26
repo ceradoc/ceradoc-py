@@ -103,6 +103,9 @@ methods build the engine from the artifact bundled for that lane:
 | `convert_rst_to_asciidoc(input)` | reStructuredText text | AsciiDoc text |
 | `convert_rst_to_html(input)` | reStructuredText text | HTML text |
 
+The three `convert_*_to_html` methods exist everywhere except Windows, where
+the engine compiles the HTML layer out.
+
 All methods raise `ValueError` on invalid input or artifact/engine errors.
 
 Module-level conformance helpers (shared with the Rust and TypeScript
