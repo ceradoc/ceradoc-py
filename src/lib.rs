@@ -145,8 +145,36 @@ impl Ceradoc {
     }
 }
 
+/// Parse the sealed vector corpus manifest (`manifest.yml`) and return its
+/// JSON projection: schema, `native_lane_formats`, the generated coverage
+/// statement, and the vector entries (#670).
+#[pyfunction]
+fn conformance_manifest(manifest_yml: &str) -> PyResult<String> {
+    ceradoc_core::conformance::manifest_json(manifest_yml).map_err(PyValueError::new_err)
+}
+
+/// Compare a runtime's materialized model with the sealed model; returns
+/// the JSON diff report (`{"equal":true}` or the first diverging node path)
+/// (#670).
+#[pyfunction]
+fn conformance_compare(expected_json: &str, actual_json: &str) -> PyResult<String> {
+    ceradoc_core::conformance::compare_json(expected_json, actual_json)
+        .map_err(PyValueError::new_err)
+}
+
+/// Canonical form of a model JSON text: sorted-key compact JSON, the
+/// shared canonical output every runtime compares against the sealed
+/// vectors (#670).
+#[pyfunction]
+fn conformance_canonical(json_text: &str) -> PyResult<String> {
+    ceradoc_core::conformance::canonical_json(json_text).map_err(PyValueError::new_err)
+}
+
 #[pymodule]
 fn ceradoc(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.add_function(wrap_pyfunction!(conformance_manifest, m)?)?;
+    m.add_function(wrap_pyfunction!(conformance_compare, m)?)?;
+    m.add_function(wrap_pyfunction!(conformance_canonical, m)?)?;
     m.add_class::<Ceradoc>()?;
     Ok(())
 }

@@ -1,0 +1,54 @@
+name: conformance-nightly
+
+# Nightly cross-runtime conformance (#670): pulls the sealed parity vector
+# corpus from ceradoc-ruby at a pinned ref and replays the native-lane vectors
+# through this runtime, uploading the drift report as an artifact. Coverage is
+# generated from the manifest's `native_lane_formats`; a format without a
+# native lane is reported as not covered, never as a pass.
+
+on:
+  schedule:
+    # every day at 03:47 UTC
+    - cron: '47 3 * * *'
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: ceradoc-ruby ref (commit, tag or branch) holding roundtrip/vectors
+        default: main
+        required: false
+
+permissions:
+  contents: read
+
+env:
+  # The ceradoc-ruby revision holding the corpus the scheduled run replays.
+  # Pinned so every report is reproducible; bump it (or pass `ref` on
+  # dispatch) to track a newer corpus.
+  CORPUS_REF: e1c7472262760176da1053c333b787e5d6a23921
+  CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+
+jobs:
+  conformance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build and install the wheel
+        run: |
+          python -m pip install --upgrade pip maturin
+          maturin build --release --out dist
+          python -m pip install dist/*.whl
+      - name: Replay the ceradoc-ruby corpus (Python)
+        env:
+          CORPUS_REF: ${{ github.event.inputs.ref || env.CORPUS_REF }}
+        run: python tests/conformance.py --ref "$CORPUS_REF" --report conformance-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: conformance-report-py
+          path: conformance-report.json
+          if-no-files-found: ignore
