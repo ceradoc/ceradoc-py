@@ -81,11 +81,39 @@ artifact):
 
 All methods raise `ValueError` on invalid input or artifact/engine errors.
 
+Module-level conformance helpers (shared with the Rust and TypeScript
+runners, #670):
+
+| Function | Input | Output |
+| --- | --- | --- |
+| `conformance_manifest(manifest_yml)` | corpus `manifest.yml` text | manifest + generated coverage JSON |
+| `conformance_compare(expected_json, actual_json)` | sealed + runtime model JSON | diff report JSON (first diverging node path) |
+| `conformance_canonical(json_text)` | model JSON | sorted-key canonical JSON |
+
+## Cross-runtime conformance
+
+`tests/conformance.py` replays the sealed parity vector corpus from
+`ceradoc-ruby` through the Python binding at both model layers (`hub` and
+`format-model`) and reports formats without a native lane as "not covered",
+never as a pass:
+
+```bash
+python tests/conformance.py --ref main --report conformance-report.json
+python tests/conformance.py --vectors /path/to/ceradoc-ruby/roundtrip/vectors
+```
+
+`--ref <commit|tag|branch>` fetches `roundtrip/vectors/` from `ceradoc-ruby`
+at that ref so every runtime tests the identical corpus. The coverage
+statement is generated from the manifest's `native_lane_formats`. A failure
+names the vector id and the diverging node path, and the JSON report is the
+nightly drift artifact (`conformance-nightly.yml`).
+
 ## Development
 
 ```bash
 maturin develop            # build and install the extension into the active venv
 python tests/test_python_parity.py
+python tests/conformance.py --ref main
 maturin build --release    # build wheels
 ```
 
