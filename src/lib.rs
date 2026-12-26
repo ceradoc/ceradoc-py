@@ -9,6 +9,12 @@ use serde_json::Value;
 /// artifact text is supplied to `Ceradoc()`.
 const DEFAULT_ADOC_ARTIFACT: &str = include_str!("../grammar/ceradoc-adoc.artifact.json");
 
+/// The sealed artifacts of the lanes that have no override: each lane parses
+/// through its own grammar, so its engine is built from its own artifact.
+const SELAGRAPH_ARTIFACT: &str = include_str!("../grammar/ceradoc-selagraph.artifact.json");
+const LATEX_ARTIFACT: &str = include_str!("../grammar/ceradoc-latex.artifact.json");
+const RST_ARTIFACT: &str = include_str!("../grammar/ceradoc-rst.artifact.json");
+
 fn parse_json(text: &str, what: &str) -> PyResult<Value> {
     serde_json::from_str(text).map_err(|e| PyValueError::new_err(format!("{what} json: {e}")))
 }
@@ -143,6 +149,171 @@ impl Ceradoc {
         let node = parse_json(node_json, "node")?;
         to_json(&ceradoc_core::node_needs_provides(&node))
     }
+
+    // ---- Selagraph ----
+
+    /// Parse Selagraph input into the Selagraph format-model JSON.
+    fn parse_selagraph(&self, input: &str) -> PyResult<String> {
+        let engine = selagraph_engine()?;
+        to_json(&engine.parse("document", input).map_err(PyValueError::new_err)?)
+    }
+
+    /// Parse Selagraph input directly to the CoreModel hub JSON.
+    fn parse_selagraph_to_core(&self, input: &str) -> PyResult<String> {
+        let engine = selagraph_engine()?;
+        to_json(&engine.parse_selagraph_to_core(input).map_err(PyValueError::new_err)?)
+    }
+
+    /// Serialize CoreModel hub JSON text to Selagraph text.
+    fn serialize_core_to_selagraph(&self, core_json: &str) -> PyResult<String> {
+        let engine = selagraph_engine()?;
+        let core = parse_json(core_json, "core")?;
+        engine
+            .serialize_core_to_selagraph(&core)
+            .map_err(PyValueError::new_err)
+    }
+
+    /// Selagraph -> Markdown bytes-in/bytes-out conversion.
+    fn convert_selagraph_to_markdown(&self, input: &str) -> PyResult<String> {
+        let engine = selagraph_engine()?;
+        engine
+            .convert_selagraph_to_markdown(input)
+            .map_err(PyValueError::new_err)
+    }
+
+    /// Selagraph -> AsciiDoc bytes-in/bytes-out conversion.
+    fn convert_selagraph_to_asciidoc(&self, input: &str) -> PyResult<String> {
+        let engine = selagraph_engine()?;
+        engine
+            .convert_selagraph_to_asciidoc(input)
+            .map_err(PyValueError::new_err)
+    }
+
+    /// Selagraph -> HTML bytes-in/bytes-out conversion. The engine compiles
+    /// the HTML layer out on Windows, so the method is absent there, exactly
+    /// as in the engine.
+    #[cfg(not(target_os = "windows"))]
+    fn convert_selagraph_to_html(&self, input: &str) -> PyResult<String> {
+        let engine = selagraph_engine()?;
+        engine
+            .convert_selagraph_to_html(input)
+            .map_err(PyValueError::new_err)
+    }
+
+    // ---- LaTeX ----
+
+    /// Parse LaTeX input into the LaTeX format-model JSON.
+    fn parse_latex(&self, input: &str) -> PyResult<String> {
+        let engine = latex_engine()?;
+        to_json(&engine.parse("document", input).map_err(PyValueError::new_err)?)
+    }
+
+    /// Parse LaTeX input directly to the CoreModel hub JSON.
+    fn parse_latex_to_core(&self, input: &str) -> PyResult<String> {
+        let engine = latex_engine()?;
+        to_json(&engine.parse_latex_to_core(input).map_err(PyValueError::new_err)?)
+    }
+
+    /// Serialize CoreModel hub JSON text to LaTeX text.
+    fn serialize_core_to_latex(&self, core_json: &str) -> PyResult<String> {
+        let engine = latex_engine()?;
+        let core = parse_json(core_json, "core")?;
+        engine
+            .serialize_core_to_latex(&core)
+            .map_err(PyValueError::new_err)
+    }
+
+    /// LaTeX -> Markdown bytes-in/bytes-out conversion.
+    fn convert_latex_to_markdown(&self, input: &str) -> PyResult<String> {
+        let engine = latex_engine()?;
+        engine
+            .convert_latex_to_markdown(input)
+            .map_err(PyValueError::new_err)
+    }
+
+    /// LaTeX -> AsciiDoc bytes-in/bytes-out conversion.
+    fn convert_latex_to_asciidoc(&self, input: &str) -> PyResult<String> {
+        let engine = latex_engine()?;
+        engine
+            .convert_latex_to_asciidoc(input)
+            .map_err(PyValueError::new_err)
+    }
+
+    /// LaTeX -> HTML bytes-in/bytes-out conversion. The engine compiles the
+    /// HTML layer out on Windows, so the method is absent there, exactly as
+    /// in the engine.
+    #[cfg(not(target_os = "windows"))]
+    fn convert_latex_to_html(&self, input: &str) -> PyResult<String> {
+        let engine = latex_engine()?;
+        engine
+            .convert_latex_to_html(input)
+            .map_err(PyValueError::new_err)
+    }
+
+    // ---- reStructuredText ----
+
+    /// Parse reStructuredText input into the RST format-model JSON.
+    fn parse_rst(&self, input: &str) -> PyResult<String> {
+        let engine = rst_engine()?;
+        to_json(&engine.parse_rst(input).map_err(PyValueError::new_err)?)
+    }
+
+    /// Parse reStructuredText input directly to the CoreModel hub JSON.
+    fn parse_rst_to_core(&self, input: &str) -> PyResult<String> {
+        let engine = rst_engine()?;
+        to_json(&engine.parse_rst_to_core(input).map_err(PyValueError::new_err)?)
+    }
+
+    /// Serialize CoreModel hub JSON text to reStructuredText text.
+    fn serialize_core_to_rst(&self, core_json: &str) -> PyResult<String> {
+        let engine = rst_engine()?;
+        let core = parse_json(core_json, "core")?;
+        engine
+            .serialize_core_to_rst(&core)
+            .map_err(PyValueError::new_err)
+    }
+
+    /// reStructuredText -> Markdown bytes-in/bytes-out conversion.
+    fn convert_rst_to_markdown(&self, input: &str) -> PyResult<String> {
+        let engine = rst_engine()?;
+        engine
+            .convert_rst_to_markdown(input)
+            .map_err(PyValueError::new_err)
+    }
+
+    /// reStructuredText -> AsciiDoc bytes-in/bytes-out conversion.
+    fn convert_rst_to_asciidoc(&self, input: &str) -> PyResult<String> {
+        let engine = rst_engine()?;
+        engine
+            .convert_rst_to_asciidoc(input)
+            .map_err(PyValueError::new_err)
+    }
+
+    /// reStructuredText -> HTML bytes-in/bytes-out conversion. The engine
+    /// compiles the HTML layer out on Windows, so the method is absent there,
+    /// exactly as in the engine.
+    #[cfg(not(target_os = "windows"))]
+    fn convert_rst_to_html(&self, input: &str) -> PyResult<String> {
+        let engine = rst_engine()?;
+        engine
+            .convert_rst_to_html(input)
+            .map_err(PyValueError::new_err)
+    }
+}
+
+/// The Selagraph lane's engine, built from the artifact bundled for it.
+fn selagraph_engine() -> PyResult<ceradoc_core::Engine> {
+    ceradoc_core::Engine::new(SELAGRAPH_ARTIFACT).map_err(PyValueError::new_err)
+}
+
+/// The LaTeX lane's engine, built from the artifact bundled for it.
+fn latex_engine() -> PyResult<ceradoc_core::Engine> {
+    ceradoc_core::Engine::new(LATEX_ARTIFACT).map_err(PyValueError::new_err)
+}
+
+/// The reStructuredText lane's engine, built from the artifact bundled for it.
+fn rst_engine() -> PyResult<ceradoc_core::Engine> {
+    ceradoc_core::Engine::new(RST_ARTIFACT).map_err(PyValueError::new_err)
 }
 
 /// Parse the sealed vector corpus manifest (`manifest.yml`) and return its

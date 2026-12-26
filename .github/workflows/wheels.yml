@@ -132,7 +132,9 @@ jobs:
           python3 -m pip install dist/*.whl
 
       - name: Replay the parity corpus
-        run: python3 tests/test_python_parity.py
+        run: |
+          python3 tests/test_python_parity.py
+          python3 tests/test_lane_parity.py
 
   smoke-musl:
     name: Smoke (${{ matrix.name }})
@@ -158,5 +160,6 @@ jobs:
             apk add -q python3 py3-pip &&
             python3 tests/check_wheel.py &&
             PIP_BREAK_SYSTEM_PACKAGES=1 pip3 install -q dist/*.whl &&
-            python3 tests/test_python_parity.py
+            python3 tests/test_python_parity.py &&
+            python3 tests/test_lane_parity.py
           '
