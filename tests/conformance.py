@@ -138,6 +138,18 @@ def parse_model(engine, entry, input_text):
         return engine.parse_markdown_to_core(input_text)
     if layer == "format-model" and fmt == "markdown":
         return engine.parse_markdown(input_text)
+    if layer == "hub" and fmt == "selagraph":
+        return engine.parse_selagraph_to_core(input_text)
+    if layer == "format-model" and fmt == "selagraph":
+        return engine.parse_selagraph(input_text)
+    if layer == "hub" and fmt == "latex":
+        return engine.parse_latex_to_core(input_text)
+    if layer == "format-model" and fmt == "latex":
+        return engine.parse_latex(input_text)
+    if layer == "hub" and fmt == "rst":
+        return engine.parse_rst_to_core(input_text)
+    if layer == "format-model" and fmt == "rst":
+        return engine.parse_rst(input_text)
     raise ValueError(f"no native lane parse for {layer}/{fmt}")
 
 
