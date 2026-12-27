@@ -133,7 +133,7 @@ def main() -> int:
     )
     hub_root = CRATE_ROOT / "roundtrip" / "vectors" / "asciidoc" / "hub"
     hub_files = sorted(hub_root.rglob("*.json"))
-    assert len(hub_files) == 113, f"expected 113 hub vectors, found {len(hub_files)}"
+    assert len(hub_files) == 124, f"expected 124 hub vectors, found {len(hub_files)}"
     pipeline_failures = []
     for hub_path in hub_files:
         rel = hub_path.relative_to(hub_root).as_posix().removesuffix(".json")
