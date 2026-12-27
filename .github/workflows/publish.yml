@@ -59,3 +59,4 @@ jobs:
         run: |
           python3 tests/test_python_parity.py
           python3 tests/test_lane_parity.py
+          python3 tests/test_batch.py

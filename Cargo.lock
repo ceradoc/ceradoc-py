@@ -74,7 +74,7 @@ dependencies = [
 [[package]]
 name = "ceradoc"
 version = "0.1.3"
-source = "git+https://github.com/ceradoc/ceradoc-rs?rev=7675b0f909e08712e16f96865abf80686c1ca507#7675b0f909e08712e16f96865abf80686c1ca507"
+source = "git+https://github.com/ceradoc/ceradoc-rs?rev=1184e8fb5cf3e7ed2c7884817ab7519e8b30d1cd#1184e8fb5cf3e7ed2c7884817ab7519e8b30d1cd"
 dependencies = [
  "leptris",
  "moxml",

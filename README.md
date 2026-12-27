@@ -108,6 +108,24 @@ the engine compiles the HTML layer out.
 
 All methods raise `ValueError` on invalid input or artifact/engine errors.
 
+Batch conversion (#47, ceradoc-ruby#674):
+
+| Method | Input | Output |
+| --- | --- | --- |
+| `convert_many(requests)` | list of `{"input", "from", "to"}` dicts | list of `{"ok": True, "output": ...}` or `{"ok": False, "error": {"code", "message"}}` dicts |
+
+`convert_many` converts a batch of documents in one call and returns one
+result per request, in request order. `from` and `to` name the five format
+lanes (`asciidoc`, `markdown`, `selagraph`, `latex`, `rst`, matched
+case-insensitively with the Ruby format catalog's aliases `adoc`,
+`md`/`mdown`/`mkd`, `sel`, `tex`, `restructuredtext`); every pair of the five
+is routed through the CoreModel hub. A request naming an unknown format is an
+`unsupported_conversion` item error, a document the target lane cannot model
+is a `conversion_failed` item error: a failing item is data, never an
+exception. `html` stays a single-document lane and is not a batch format. A
+malformed request (not a dict, or missing one of the three string fields)
+raises `ValueError`.
+
 Module-level conformance helpers (shared with the Rust and TypeScript
 runners, #670):
 
