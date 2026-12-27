@@ -126,6 +126,29 @@ exception. `html` stays a single-document lane and is not a batch format. A
 malformed request (not a dict, or missing one of the three string fields)
 raises `ValueError`.
 
+Semantic diff (#50, ceradoc-ruby#707):
+
+| Method | Input | Output |
+| --- | --- | --- |
+| `diff_core(a_core_json, b_core_json)` | two CoreModel hub JSON texts | report JSON: `{"changes": [...]}` |
+
+`diff_core` compares two CoreModel documents by meaning and returns the
+ordered changes — the same changes at the same paths as Ruby's
+`Ceradoc::Diff.compare` (`ceradoc diff --format json`). Each change is
+`{"path", "kind", "element_class", "before", "after", "from_path"}` with
+`kind` one of `added`, `removed`, `changed` or `moved` (nil/empty fields are
+omitted; `from_path` only for `moved`). The children of every container are
+aligned with an LCS over element class + summary text + container-child
+count: identical keys left out of order are `moved`, the remaining
+same-class pairs in order are `changed`, the rest `added`/`removed`.
+`changed` compares the element's own declared attributes with the volatile
+`source_line` excluded, so a reformatted document has no changes. Paths are
+`/`-separated `name[n]` segments in the query-selector spelling
+(`section[1]/paragraph[2]`, `table[1]/table_row[2]/table_cell[1]`),
+indexing the new document (`removed` indexes the old one). The `changes`
+collection is always present, empty when the documents are semantically
+equal. Invalid JSON raises `ValueError`.
+
 Module-level conformance helpers (shared with the Rust and TypeScript
 runners, #670):
 

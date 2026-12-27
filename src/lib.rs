@@ -153,6 +153,22 @@ impl Ceradoc {
         to_json(&ceradoc_core::node_needs_provides(&node))
     }
 
+    // ---- Diff ----
+
+    /// Semantic diff (#50, ceradoc-ruby#707): two CoreModel hub JSON texts
+    /// in, the report `{"changes": [...]}` out — the same changes at the
+    /// same paths as Ruby's `Ceradoc::Diff.compare`.
+    ///
+    /// Each change is `{"path", "kind", "element_class", "before",
+    /// "after", "from_path"}` (nil/empty fields omitted); `kind` is one of
+    /// `added`, `removed`, `changed` or `moved`. The `changes` collection
+    /// is always present, empty when the documents are semantically equal.
+    fn diff_core(&self, a_core_json: &str, b_core_json: &str) -> PyResult<String> {
+        let report = ceradoc_core::diff_core_report(a_core_json, b_core_json)
+            .map_err(PyValueError::new_err)?;
+        to_json(&report)
+    }
+
     // ---- Selagraph ----
 
     /// Parse Selagraph input into the Selagraph format-model JSON.
