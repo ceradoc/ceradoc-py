@@ -317,8 +317,9 @@ fn rst_engine() -> PyResult<ceradoc_core::Engine> {
 }
 
 /// Parse the sealed vector corpus manifest (`manifest.yml`) and return its
-/// JSON projection: schema, `native_lane_formats`, the generated coverage
-/// statement, and the vector entries (#670).
+/// JSON projection: schema, `native_reach` (per format, a `parse` and a
+/// `hub` flag), the derived `native_lane_formats`, the generated per-layer
+/// coverage statement, and the vector entries (#670, ceradoc-ruby#689).
 #[pyfunction]
 fn conformance_manifest(manifest_yml: &str) -> PyResult<String> {
     ceradoc_core::conformance::manifest_json(manifest_yml).map_err(PyValueError::new_err)
