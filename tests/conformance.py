@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Cross-runtime conformance runner over the sealed parity vector corpus (#670).
 
-Replays every vector whose format has a native lane
-(`native_lane_formats` in the corpus manifest) through the ceradoc-py
-binding, at both model layers:
+Replays every vector whose (format, layer) has a native lane
+(`native_reach` in the corpus manifest) through the ceradoc-py binding:
 
 - model:      the materialized model equals the sealed `.json`
               (a failure names the vector id and the diverging node path);
@@ -11,10 +10,13 @@ binding, at both model layers:
               the sealed canonical output;
 - integrity:  the input and sealed files match the manifest checksums.
 
-Formats without a native lane are reported as "not covered", never as a
-pass. The coverage statement is generated from the manifest, and the
-manifest reading, node-path diff and canonicalization are shared with the
-Rust, Python and TypeScript runners through the binding's
+Reach is decided per layer, not per format: `parse` names the format-model
+lane and `hub` the CoreModel lane. A lane without a native lane is reported
+as "not covered", never as a pass — a parse-only format runs its
+format-model vectors and has its hub vectors reported as not covered. The
+coverage statement is generated from the manifest, and the manifest
+reading, node-path diff and canonicalization are shared with the Rust,
+Python and TypeScript runners through the binding's
 `conformance_manifest` / `conformance_compare` / `conformance_canonical`
 functions.
 
@@ -39,6 +41,8 @@ RUNTIME = "ceradoc-py"
 CORPUS_REPO = "ceradoc/ceradoc-ruby"
 CORPUS_URL = "https://codeload.github.com/{repo}/tar.gz/{ref}"
 LAYERS = ("hub", "format-model")
+# The reach key that names each layer of `native_reach`.
+REACH_KEY = {"format-model": "parse", "hub": "hub"}
 
 
 def sha256_hex(data):
@@ -187,6 +191,12 @@ def check_model(engine, entry, input_text, sealed_text, messages):
         )
 
 
+def covers(native_reach, entry):
+    """Whether the manifest declares a native lane for the entry's (format, layer)."""
+    reach = native_reach.get(entry["format"])
+    return bool(reach and reach.get(REACH_KEY[entry["layer"]]))
+
+
 def evaluate(vectors_dir, engine):
     manifest_path = os.path.join(vectors_dir, "manifest.yml")
     try:
@@ -198,14 +208,14 @@ def evaluate(vectors_dir, engine):
         manifest = json.loads(ceradoc.conformance_manifest(manifest_text))
     except Exception as exc:  # noqa: BLE001
         raise ValueError(f"{manifest_path}: {exc}") from exc
-    native_formats = manifest["native_lane_formats"]
-    if not any(entry["format"] in native_formats for entry in manifest["entries"]):
+    native_reach = manifest["native_reach"]
+    if not any(covers(native_reach, entry) for entry in manifest["entries"]):
         raise ValueError(
-            "manifest lists no vectors for native_lane_formats "
-            f"({', '.join(native_formats)})"
+            "manifest lists no vectors for a native lane (native_reach: "
+            f"{json.dumps(native_reach, sort_keys=True)})"
         )
 
-    per_format = {}
+    per_lane = {}
     failures = []
     checked = passed = failed = 0
     for entry in manifest["entries"]:
@@ -237,11 +247,12 @@ def evaluate(vectors_dir, engine):
             entry["sha256"]["yaml"],
         )
 
-        if entry["format"] in native_formats:
+        # Coverage is decided per (format, layer), from the manifest.
+        if covers(native_reach, entry):
             checked += 1
             if input_text is not None and sealed_text is not None:
                 check_model(engine, entry, input_text, sealed_text, messages)
-            counts = per_format.setdefault(entry["format"], [0, 0])
+            counts = per_lane.setdefault((entry["format"], entry["layer"]), [0, 0])
             if messages:
                 counts[1] += 1
                 failed += 1
@@ -251,18 +262,21 @@ def evaluate(vectors_dir, engine):
         if messages:
             failures.append({"vector": entry["id"], "messages": messages})
 
-    formats = []
-    for coverage in manifest["formats"]:
-        format_passed, format_failed = (
-            per_format.get(coverage["format"], [0, 0]) if coverage["covered"] else [0, 0]
+    lanes = []
+    for coverage in manifest["lanes"]:
+        lane_passed, lane_failed = (
+            per_lane.get((coverage["format"], coverage["layer"]), [0, 0])
+            if coverage["covered"]
+            else [0, 0]
         )
-        formats.append(
+        lanes.append(
             {
                 "format": coverage["format"],
+                "layer": coverage["layer"],
                 "covered": coverage["covered"],
                 "vectors": coverage["vectors"],
-                "passed": format_passed,
-                "failed": format_failed,
+                "passed": lane_passed,
+                "failed": lane_failed,
             }
         )
 
@@ -270,9 +284,10 @@ def evaluate(vectors_dir, engine):
         "runtime": RUNTIME,
         "vectors": vectors_dir,
         "schema": manifest["schema"],
-        "native_lane_formats": native_formats,
+        "native_reach": native_reach,
+        "native_lane_formats": manifest["native_lane_formats"],
         "coverage": manifest["coverage"],
-        "formats": formats,
+        "lanes": lanes,
         "entries": len(manifest["entries"]),
         "covered": checked,
         "uncovered": len(manifest["entries"]) - checked,
@@ -292,20 +307,27 @@ def print_report(report):
             report["entries"],
         )
     )
-    print("native_lane_formats: " + ", ".join(report["native_lane_formats"]))
+    print("native_reach ({}):".format(", ".join(report["native_lane_formats"])))
+    for fmt, reach in report["native_reach"].items():
+        print(
+            "  {fmt}: parse={parse} hub={hub}".format(
+                fmt=fmt,
+                parse="yes" if reach["parse"] else "no",
+                hub="yes" if reach["hub"] else "no",
+            )
+        )
     print("coverage:")
     for line in report["coverage"]:
         print(f"  {line}")
     for failure in report["failures"]:
         for message in failure["messages"]:
             print(f"FAIL {failure['vector']}: {message}")
-    for fmt in report["formats"]:
-        if fmt["covered"]:
-            print(
-                f"format {fmt['format']}: {fmt['passed']} passed, {fmt['failed']} failed"
-            )
+    for lane in report["lanes"]:
+        key = f"{lane['format']}/{lane['layer']}"
+        if lane["covered"]:
+            print(f"lane {key}: {lane['passed']} passed, {lane['failed']} failed")
         else:
-            print(f"format {fmt['format']}: not covered ({fmt['vectors']} vectors)")
+            print(f"lane {key}: not covered ({lane['vectors']} vectors)")
     if report["result"] == "pass":
         print(
             "result: PASS — {}/{} native-lane vectors conform ({} not covered: no native lane)".format(
@@ -330,8 +352,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(
         description=(
             "Replay the sealed parity vector corpus through the ceradoc-py "
-            "binding. Formats without a native lane are reported as not "
-            "covered, never as a pass."
+            "binding. Coverage is decided per (format, layer) from the "
+            "manifest's native_reach; a lane without a native lane is "
+            "reported as not covered, never as a pass."
         )
     )
     source = parser.add_mutually_exclusive_group()

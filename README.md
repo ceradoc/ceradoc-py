@@ -121,8 +121,9 @@ runners, #670):
 
 `tests/conformance.py` replays the sealed parity vector corpus from
 `ceradoc-ruby` through the Python binding at both model layers (`hub` and
-`format-model`) and reports formats without a native lane as "not covered",
-never as a pass:
+`format-model`). Coverage is decided per (format, layer) from the manifest's
+`native_reach`, and a lane without a native lane is reported as "not
+covered", never as a pass:
 
 ```bash
 python tests/conformance.py --ref main --report conformance-report.json
@@ -131,9 +132,11 @@ python tests/conformance.py --vectors /path/to/ceradoc-ruby/roundtrip/vectors
 
 `--ref <commit|tag|branch>` fetches `roundtrip/vectors/` from `ceradoc-ruby`
 at that ref so every runtime tests the identical corpus. The coverage
-statement is generated from the manifest's `native_lane_formats`. A failure
-names the vector id and the diverging node path, and the JSON report is the
-nightly drift artifact (`conformance-nightly.yml`).
+statement is generated from the manifest's `native_reach` (`parse` names the
+format-model lane, `hub` the CoreModel lane): a parse-only format runs its
+format-model vectors and has its hub vectors reported as not covered. A
+failure names the vector id and the diverging node path, and the JSON report
+is the nightly drift artifact (`conformance-nightly.yml`).
 
 ## Development
 
