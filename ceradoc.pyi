@@ -1,6 +1,20 @@
 """Type stubs for the ceradoc Rust extension module."""
 
-from typing import Optional
+from typing import List, Optional, TypedDict
+
+# One batch request: the document text, its source format and its target
+# format. `from` is a Python keyword, so the TypedDict uses the functional
+# form.
+ConvertRequest = TypedDict("ConvertRequest", {"input": str, "from": str, "to": str})
+
+class ConvertError(TypedDict):
+    code: str
+    message: str
+
+class ConvertResult(TypedDict, total=False):
+    ok: bool
+    output: str
+    error: ConvertError
 
 def conformance_manifest(manifest_yml: str) -> str: ...
 def conformance_compare(expected_json: str, actual_json: str) -> str: ...
@@ -47,3 +61,5 @@ class Ceradoc:
     def convert_rst_to_markdown(self, input: str) -> str: ...
     def convert_rst_to_asciidoc(self, input: str) -> str: ...
     def convert_rst_to_html(self, input: str) -> str: ...
+    # Batch conversion: one result per request, in request order.
+    def convert_many(self, requests: List[ConvertRequest]) -> List[ConvertResult]: ...

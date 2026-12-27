@@ -1,8 +1,11 @@
 //! The Python projection: pyo3 binding over the ceradoc-rs engine.
 //! The wire between Python and Rust is JSON text, mirroring the WASM lane.
 
+use std::collections::HashMap;
+
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
+use pyo3::types::PyDict;
 use serde_json::Value;
 
 /// The sealed AsciiDoc artifact shipped with the package; used when no
@@ -298,6 +301,57 @@ impl Ceradoc {
         engine
             .convert_rst_to_html(input)
             .map_err(PyValueError::new_err)
+    }
+
+    // ---- Batch ----
+
+    /// Batch conversion (#47, ceradoc-ruby#674): one result per request, in
+    /// request order.
+    ///
+    /// Each request is a dict with `input`, `from` and `to` (the five format
+    /// lanes `asciidoc`, `markdown`, `selagraph`, `latex`, `rst`, matched
+    /// case-insensitively with the Ruby format catalog's aliases). Each
+    /// result is `{"ok": True, "output": ...}` or
+    /// `{"ok": False, "error": {"code": ..., "message": ...}}`: a failing
+    /// item is data, never an exception.
+    fn convert_many(&self, py: Python<'_>, requests: &Bound<'_, PyAny>) -> PyResult<Vec<PyObject>> {
+        let mut batch = Vec::new();
+        for (index, item) in requests.iter()?.enumerate() {
+            let request: HashMap<String, String> = item?.extract().map_err(|_| {
+                PyValueError::new_err(format!(
+                    "request {index}: expected a dict with string 'input', 'from' and 'to'"
+                ))
+            })?;
+            let field = |key: &str| {
+                request.get(key).cloned().ok_or_else(|| {
+                    PyValueError::new_err(format!("request {index}: missing {key:?}"))
+                })
+            };
+            batch.push(ceradoc_core::ConvertRequest::new(
+                field("input")?,
+                field("from")?,
+                field("to")?,
+            ));
+        }
+        let artifact = self.artifact.as_str();
+        let results =
+            py.allow_threads(|| ceradoc_core::convert_many_with_artifact(&batch, Some(artifact)));
+        let mut out = Vec::with_capacity(results.len());
+        for result in results {
+            let item = PyDict::new_bound(py);
+            item.set_item("ok", result.ok)?;
+            if let Some(output) = result.output {
+                item.set_item("output", output)?;
+            }
+            if let Some(error) = result.error {
+                let error_dict = PyDict::new_bound(py);
+                error_dict.set_item("code", error.code)?;
+                error_dict.set_item("message", error.message)?;
+                item.set_item("error", error_dict)?;
+            }
+            out.push(item.into_any().unbind());
+        }
+        Ok(out)
     }
 }
 
