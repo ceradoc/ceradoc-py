@@ -15,6 +15,17 @@ CRATE_ROOT = Path(__file__).resolve().parent.parent
 FIXTURES_DIR = CRATE_ROOT / "tests" / "fixtures"
 ARTIFACT_PATH = CRATE_ROOT / "grammar" / "ceradoc-adoc.artifact.json"
 TERMINAL_KEYS = frozenset({"value", "line", "column", "offset", "length"})
+# Both lanes refuse a table cell holding nested block content with the
+# `MDTBL001` policy error (ceradoc-ruby#704), so the conversion fixture
+# excludes these vectors — exactly as in ceradoc-rs
+# (`tests/adoc_to_markdown_parity.rs`, ceradoc-rs#49).
+NESTED_CELL_REFUSED = frozenset(
+    {
+        "roundtrip/corpus/iso/rice2023/body/body-fr.adoc",
+        "roundtrip/corpus/iso/rice2023/sections-en/04-specifications.adoc",
+        "roundtrip/corpus/iso/rice2023/sections-fr/04-specifications.adoc",
+    }
+)
 
 
 def normalize_terminals(value):
@@ -139,7 +150,15 @@ def main() -> int:
             if core.serialize_core_to_adoc(json.dumps(expected_hub)) != roundtrip_expected[rel]:
                 pipeline_failures.append(f"{rel}: serialize_core_to_adoc differs")
                 continue
-            if core.convert_asciidoc_to_markdown(input_text) != to_md_expected[rel]:
+            if rel in NESTED_CELL_REFUSED:
+                try:
+                    core.convert_asciidoc_to_markdown(input_text)
+                except ValueError as exc:
+                    if "MDTBL001" not in str(exc):
+                        pipeline_failures.append(f"{rel}: unexpected refusal {exc}")
+                else:
+                    pipeline_failures.append(f"{rel}: nested table cell was not refused")
+            elif core.convert_asciidoc_to_markdown(input_text) != to_md_expected[rel]:
                 pipeline_failures.append(f"{rel}: convert_asciidoc_to_markdown differs")
         except Exception as exc:  # pragma: no cover
             pipeline_failures.append(f"{rel}: {exc}")
