@@ -152,6 +152,8 @@ def parse_hub(engine, fmt, input_data):
         return engine.parse_rst_to_core(input_data)
     if fmt == "html":
         return engine.parse_html_to_core(input_data)
+    if fmt == "cham":
+        return engine.parse_cham_to_core(input_data)
     raise ValueError(f"no native lane parse for hub/{fmt}")
 
 
@@ -175,6 +177,8 @@ def parse_model(engine, entry, input_data):
             return engine.parse_latex(input_data)
         if fmt == "rst":
             return engine.parse_rst(input_data)
+        if fmt == "cham":
+            return engine.parse_cham(input_data)
     raise ValueError(f"no native lane parse for {layer}/{fmt}")
 
 

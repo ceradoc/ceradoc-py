@@ -79,7 +79,7 @@ artifact):
 | `serialize_core_to_markdown(core_json)` | CoreModel hub JSON | Markdown text |
 | `convert_markdown_to_asciidoc(input)` | Markdown text | AsciiDoc text |
 
-The three PARG-backed lanes each parse through their own grammar, so their
+The four PARG-backed lanes each parse through their own grammar, so their
 methods build the engine from the artifact bundled for that lane:
 
 | Method | Input | Output |
@@ -102,6 +102,16 @@ methods build the engine from the artifact bundled for that lane:
 | `convert_rst_to_markdown(input)` | reStructuredText text | Markdown text |
 | `convert_rst_to_asciidoc(input)` | reStructuredText text | AsciiDoc text |
 | `convert_rst_to_html(input)` | reStructuredText text | HTML text |
+| `parse_cham(input)` | CHAM text | CHAM format-model JSON |
+| `parse_cham_to_core(input)` | CHAM text | CoreModel hub JSON |
+| `cham_to_core(format_model_json)` | CHAM format-model JSON | CoreModel hub JSON |
+| `cham_from_core(core_json)` | CoreModel hub JSON | CHAM format-model JSON |
+| `serialize_cham_model(format_model_json)` | CHAM format-model JSON | CHAM text |
+| `serialize_core_to_cham(core_json)` | CoreModel JSON | CHAM text |
+| `to_cham(input)` | CHAM text | CHAM text |
+| `convert_cham_to_markdown(input)` | CHAM text | Markdown text |
+| `convert_cham_to_asciidoc(input)` | CHAM text | AsciiDoc text |
+| `convert_cham_to_html(input)` | CHAM text | HTML text |
 
 HTML and Mirror (ceradoc/ceradoc-rs#31):
 
@@ -125,9 +135,22 @@ The two container formats parse their OPC ZIP package directly to CoreModel
 | `parse_docx_to_core(input)` | DOCX package bytes | CoreModel hub JSON |
 | `core_to_docx(core_json)` | CoreModel hub JSON | DOCX package bytes |
 
-The three `convert_*_to_html` methods, plus `parse_html_to_core` and
+The four `convert_*_to_html` methods, plus `parse_html_to_core` and
 `core_to_html`, exist everywhere except Windows, where the engine compiles the
 HTML layer out.
+
+OSCAL catalog serialization (CoreModel hub JSON in, OSCAL text out):
+
+| Method | Input | Output |
+| --- | --- | --- |
+| `oscal_from_core(core_json)` | CoreModel hub JSON | OSCAL catalog model JSON |
+| `core_to_oscal(core_json, format=None, pretty=True, uuid=None)` | CoreModel hub JSON | OSCAL text (`"yaml"` default, `"json"`, `"xml"`) |
+
+`core_to_oscal` mirrors `Ceradoc.serialize(core, to: :oscal, format:, pretty:,
+uuid:)`: the catalog `uuid` is the explicit `uuid` when given, else read from
+the document's `uuid` attribute, else seeded deterministically from the
+document; `pretty` selects compact or indented JSON. OSCAL is a serializer-only
+lane — there is no OSCAL parser.
 
 All methods raise `ValueError` on invalid input or artifact/engine errors.
 

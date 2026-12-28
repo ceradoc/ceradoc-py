@@ -17,6 +17,7 @@ const DEFAULT_ADOC_ARTIFACT: &str = include_str!("../grammar/ceradoc-adoc.artifa
 const SELAGRAPH_ARTIFACT: &str = include_str!("../grammar/ceradoc-selagraph.artifact.json");
 const LATEX_ARTIFACT: &str = include_str!("../grammar/ceradoc-latex.artifact.json");
 const RST_ARTIFACT: &str = include_str!("../grammar/ceradoc-rst.artifact.json");
+const CHAM_ARTIFACT: &str = include_str!("../grammar/ceradoc-cham.artifact.json");
 
 fn parse_json(text: &str, what: &str) -> PyResult<Value> {
     serde_json::from_str(text).map_err(|e| PyValueError::new_err(format!("{what} json: {e}")))
@@ -376,6 +377,109 @@ impl Ceradoc {
         Ok(PyBytes::new_bound(py, &bytes))
     }
 
+    // ---- CHAM ----
+
+    /// Parse CHAM input into the CHAM format-model JSON.
+    fn parse_cham(&self, input: &str) -> PyResult<String> {
+        let engine = cham_engine()?;
+        to_json(&engine.parse_cham(input).map_err(PyValueError::new_err)?)
+    }
+
+    /// Parse CHAM input directly to the CoreModel hub JSON.
+    fn parse_cham_to_core(&self, input: &str) -> PyResult<String> {
+        let engine = cham_engine()?;
+        to_json(
+            &engine
+                .parse_cham_to_core(input)
+                .map_err(PyValueError::new_err)?,
+        )
+    }
+
+    /// Transform CHAM format-model JSON to the CoreModel hub JSON.
+    fn cham_to_core(&self, format_model_json: &str) -> PyResult<String> {
+        let format_model = parse_json(format_model_json, "cham format model")?;
+        to_json(&ceradoc_core::cham_to_core(&format_model).map_err(PyValueError::new_err)?)
+    }
+
+    /// Transform CoreModel hub JSON to the CHAM format-model JSON.
+    fn cham_from_core(&self, core_json: &str) -> PyResult<String> {
+        let core = parse_json(core_json, "core")?;
+        to_json(&ceradoc_core::cham_from_core(&core).map_err(PyValueError::new_err)?)
+    }
+
+    /// Serialize CHAM format-model JSON to CHAM text.
+    fn serialize_cham_model(&self, format_model_json: &str) -> PyResult<String> {
+        let format_model = parse_json(format_model_json, "cham format model")?;
+        ceradoc_core::cham_serialize::serialize_cham_model(&format_model)
+            .map_err(PyValueError::new_err)
+    }
+
+    /// Serialize CoreModel hub JSON text to CHAM text.
+    fn serialize_core_to_cham(&self, core_json: &str) -> PyResult<String> {
+        let engine = cham_engine()?;
+        let core = parse_json(core_json, "core")?;
+        engine
+            .serialize_core_to_cham(&core)
+            .map_err(PyValueError::new_err)
+    }
+
+    /// Parse CHAM input to CoreModel and serialize back to CHAM text.
+    fn to_cham(&self, input: &str) -> PyResult<String> {
+        let engine = cham_engine()?;
+        engine.to_cham(input).map_err(PyValueError::new_err)
+    }
+
+    /// CHAM -> Markdown bytes-in/bytes-out conversion.
+    fn convert_cham_to_markdown(&self, input: &str) -> PyResult<String> {
+        let engine = cham_engine()?;
+        engine
+            .convert_cham_to_markdown(input)
+            .map_err(PyValueError::new_err)
+    }
+
+    /// CHAM -> AsciiDoc bytes-in/bytes-out conversion.
+    fn convert_cham_to_asciidoc(&self, input: &str) -> PyResult<String> {
+        let engine = cham_engine()?;
+        engine
+            .convert_cham_to_asciidoc(input)
+            .map_err(PyValueError::new_err)
+    }
+
+    /// CHAM -> HTML bytes-in/bytes-out conversion. The engine compiles the
+    /// HTML layer out on Windows, so the method is absent there, exactly as
+    /// in the engine.
+    #[cfg(not(target_os = "windows"))]
+    fn convert_cham_to_html(&self, input: &str) -> PyResult<String> {
+        let engine = cham_engine()?;
+        engine
+            .convert_cham_to_html(input)
+            .map_err(PyValueError::new_err)
+    }
+
+    // ---- OSCAL ----
+
+    /// Project CoreModel hub JSON text to the OSCAL catalog model JSON
+    /// (`Ceradoc::Oscal.to_catalog(core).to_hash`).
+    fn oscal_from_core(&self, core_json: &str) -> PyResult<String> {
+        let core = parse_json(core_json, "core")?;
+        to_json(&ceradoc_core::oscal_from_core(&core).map_err(PyValueError::new_err)?)
+    }
+
+    /// Serialize CoreModel hub JSON text to OSCAL text in the requested
+    /// format (`"yaml"` default, `"json"` or `"xml"`).
+    #[pyo3(signature = (core_json, format=None, pretty=true, uuid=None))]
+    fn core_to_oscal(
+        &self,
+        core_json: &str,
+        format: Option<&str>,
+        pretty: bool,
+        uuid: Option<&str>,
+    ) -> PyResult<String> {
+        let core = parse_json(core_json, "core")?;
+        ceradoc_core::core_to_oscal(&core, format.unwrap_or("yaml"), pretty, uuid)
+            .map_err(PyValueError::new_err)
+    }
+
     // ---- Batch ----
 
     /// Batch conversion (#47, ceradoc-ruby#674): one result per request, in
@@ -441,6 +545,11 @@ fn latex_engine() -> PyResult<ceradoc_core::Engine> {
 /// The reStructuredText lane's engine, built from the artifact bundled for it.
 fn rst_engine() -> PyResult<ceradoc_core::Engine> {
     ceradoc_core::Engine::new(RST_ARTIFACT).map_err(PyValueError::new_err)
+}
+
+/// The CHAM lane's engine, built from the artifact bundled for it.
+fn cham_engine() -> PyResult<ceradoc_core::Engine> {
+    ceradoc_core::Engine::new(CHAM_ARTIFACT).map_err(PyValueError::new_err)
 }
 
 /// Parse the sealed vector corpus manifest (`manifest.yml`) and return its
