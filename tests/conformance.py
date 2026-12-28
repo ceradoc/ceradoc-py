@@ -11,7 +11,8 @@ Replays every vector whose (format, layer) has a native lane
 - integrity:  the input and sealed files match the manifest checksums.
 
 Reach is decided per layer, not per format: `parse` names the format-model
-lane and `hub` the CoreModel lane. A lane without a native lane is reported
+lane, `hub` the CoreModel lane and `mirror` the serializer-only CoreModel ->
+Mirror lane. A lane without a native lane is reported
 as "not covered", never as a pass — a parse-only format runs its
 format-model vectors and has its hub vectors reported as not covered. The
 coverage statement is generated from the manifest, and the manifest
@@ -40,9 +41,9 @@ import ceradoc
 RUNTIME = "ceradoc-py"
 CORPUS_REPO = "ceradoc/ceradoc-ruby"
 CORPUS_URL = "https://codeload.github.com/{repo}/tar.gz/{ref}"
-LAYERS = ("hub", "format-model")
+LAYERS = ("hub", "format-model", "mirror")
 # The reach key that names each layer of `native_reach`.
-REACH_KEY = {"format-model": "parse", "hub": "hub"}
+REACH_KEY = {"format-model": "parse", "hub": "hub", "mirror": "mirror"}
 
 
 def sha256_hex(data):
@@ -131,29 +132,43 @@ def check_checksum(messages, kind, relative, data, expected):
         )
 
 
+def parse_hub(engine, fmt, input_text):
+    """Parse one source format to the CoreModel hub JSON."""
+    if fmt == "asciidoc":
+        return engine.parse_to_core(input_text)
+    if fmt == "markdown":
+        return engine.parse_markdown_to_core(input_text)
+    if fmt == "selagraph":
+        return engine.parse_selagraph_to_core(input_text)
+    if fmt == "latex":
+        return engine.parse_latex_to_core(input_text)
+    if fmt == "rst":
+        return engine.parse_rst_to_core(input_text)
+    if fmt == "html":
+        return engine.parse_html_to_core(input_text)
+    raise ValueError(f"no native lane parse for hub/{fmt}")
+
+
 def parse_model(engine, entry, input_text):
     layer = entry["layer"]
     fmt = entry["format"]
-    if layer == "hub" and fmt == "asciidoc":
-        return engine.parse_to_core(input_text)
-    if layer == "format-model" and fmt == "asciidoc":
-        return engine.parse("document", input_text)
-    if layer == "hub" and fmt == "markdown":
-        return engine.parse_markdown_to_core(input_text)
-    if layer == "format-model" and fmt == "markdown":
-        return engine.parse_markdown(input_text)
-    if layer == "hub" and fmt == "selagraph":
-        return engine.parse_selagraph_to_core(input_text)
-    if layer == "format-model" and fmt == "selagraph":
-        return engine.parse_selagraph(input_text)
-    if layer == "hub" and fmt == "latex":
-        return engine.parse_latex_to_core(input_text)
-    if layer == "format-model" and fmt == "latex":
-        return engine.parse_latex(input_text)
-    if layer == "hub" and fmt == "rst":
-        return engine.parse_rst_to_core(input_text)
-    if layer == "format-model" and fmt == "rst":
-        return engine.parse_rst(input_text)
+    if layer == "hub":
+        return parse_hub(engine, fmt, input_text)
+    if layer == "mirror":
+        # Serializer-side lane: parse the source format to the hub, then
+        # project the CoreModel through the engine's Mirror serializer.
+        return engine.core_to_mirror(parse_hub(engine, fmt, input_text))
+    if layer == "format-model":
+        if fmt == "asciidoc":
+            return engine.parse("document", input_text)
+        if fmt == "markdown":
+            return engine.parse_markdown(input_text)
+        if fmt == "selagraph":
+            return engine.parse_selagraph(input_text)
+        if fmt == "latex":
+            return engine.parse_latex(input_text)
+        if fmt == "rst":
+            return engine.parse_rst(input_text)
     raise ValueError(f"no native lane parse for {layer}/{fmt}")
 
 
@@ -309,13 +324,14 @@ def print_report(report):
     )
     print("native_reach ({}):".format(", ".join(report["native_lane_formats"])))
     for fmt, reach in report["native_reach"].items():
-        print(
-            "  {fmt}: parse={parse} hub={hub}".format(
-                fmt=fmt,
-                parse="yes" if reach["parse"] else "no",
-                hub="yes" if reach["hub"] else "no",
-            )
+        line = "  {fmt}: parse={parse} hub={hub}".format(
+            fmt=fmt,
+            parse="yes" if reach["parse"] else "no",
+            hub="yes" if reach["hub"] else "no",
         )
+        if "mirror" in reach:
+            line += " mirror=" + ("yes" if reach["mirror"] else "no")
+        print(line)
     print("coverage:")
     for line in report["coverage"]:
         print(f"  {line}")

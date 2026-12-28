@@ -319,6 +319,36 @@ impl Ceradoc {
             .map_err(PyValueError::new_err)
     }
 
+    // ---- HTML ----
+
+    /// Parse HTML input straight to the CoreModel hub JSON through the
+    /// engine's moxml-rs + leptris-rs lane (HTML has no format-model
+    /// layer). The engine compiles the HTML layer out on Windows, so the
+    /// method is absent there, exactly as in the engine.
+    #[cfg(not(target_os = "windows"))]
+    fn parse_html_to_core(&self, input: &str) -> PyResult<String> {
+        to_json(&ceradoc_core::html::html_to_core(input).map_err(PyValueError::new_err)?)
+    }
+
+    /// Serialize CoreModel hub JSON text to HTML through the engine's
+    /// moxml-rs + leptris-rs lane. Absent on Windows (see above).
+    #[cfg(not(target_os = "windows"))]
+    fn core_to_html(&self, core_json: &str) -> PyResult<String> {
+        let core = parse_json(core_json, "core")?;
+        ceradoc_core::html::core_to_html(&core).map_err(PyValueError::new_err)
+    }
+
+    // ---- Mirror ----
+
+    /// Serialize CoreModel hub JSON text to the Mirror node wire JSON
+    /// (ProseMirror-compatible; the Rust port of Ruby
+    /// `Ceradoc::Mirror.transform`). Mirror is serializer-side: there is
+    /// no Mirror parse lane.
+    fn core_to_mirror(&self, core_json: &str) -> PyResult<String> {
+        let core = parse_json(core_json, "core")?;
+        to_json(&ceradoc_core::mirror::core_to_mirror(&core).map_err(PyValueError::new_err)?)
+    }
+
     // ---- Batch ----
 
     /// Batch conversion (#47, ceradoc-ruby#674): one result per request, in

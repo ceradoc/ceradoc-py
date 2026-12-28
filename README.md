@@ -103,8 +103,22 @@ methods build the engine from the artifact bundled for that lane:
 | `convert_rst_to_asciidoc(input)` | reStructuredText text | AsciiDoc text |
 | `convert_rst_to_html(input)` | reStructuredText text | HTML text |
 
-The three `convert_*_to_html` methods exist everywhere except Windows, where
-the engine compiles the HTML layer out.
+HTML and Mirror (ceradoc/ceradoc-rs#31):
+
+| Method | Input | Output |
+| --- | --- | --- |
+| `parse_html_to_core(input)` | HTML text | CoreModel hub JSON |
+| `core_to_html(core_json)` | CoreModel JSON | HTML text |
+| `core_to_mirror(core_json)` | CoreModel JSON | Mirror node JSON (ProseMirror-compatible) |
+
+HTML has no format-model lane: the engine parses HTML straight to the
+CoreModel hub through moxml-rs + leptris-rs and serializes the hub back with
+the same lane. Mirror is serializer-side only — `core_to_mirror` projects the
+CoreModel hub to the Mirror node tree and there is no Mirror parse lane.
+
+The three `convert_*_to_html` methods, plus `parse_html_to_core` and
+`core_to_html`, exist everywhere except Windows, where the engine compiles the
+HTML layer out.
 
 All methods raise `ValueError` on invalid input or artifact/engine errors.
 
@@ -161,8 +175,8 @@ runners, #670):
 ## Cross-runtime conformance
 
 `tests/conformance.py` replays the sealed parity vector corpus from
-`ceradoc-ruby` through the Python binding at both model layers (`hub` and
-`format-model`). Coverage is decided per (format, layer) from the manifest's
+`ceradoc-ruby` through the Python binding at each sealed layer (`hub`,
+`format-model` and the serializer-only `mirror`). Coverage is decided per (format, layer) from the manifest's
 `native_reach`, and a lane without a native lane is reported as "not
 covered", never as a pass:
 

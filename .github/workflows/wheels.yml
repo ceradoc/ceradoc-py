@@ -135,6 +135,7 @@ jobs:
         run: |
           python3 tests/test_python_parity.py
           python3 tests/test_lane_parity.py
+          python3 tests/test_html_mirror.py
           python3 tests/test_batch.py
           python3 tests/test_diff.py
 
@@ -164,6 +165,7 @@ jobs:
             PIP_BREAK_SYSTEM_PACKAGES=1 pip3 install -q dist/*.whl &&
             python3 tests/test_python_parity.py &&
             python3 tests/test_lane_parity.py &&
+            python3 tests/test_html_mirror.py &&
             python3 tests/test_batch.py &&
             python3 tests/test_diff.py
           '
