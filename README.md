@@ -116,6 +116,15 @@ CoreModel hub through moxml-rs + leptris-rs and serializes the hub back with
 the same lane. Mirror is serializer-side only — `core_to_mirror` projects the
 CoreModel hub to the Mirror node tree and there is no Mirror parse lane.
 
+The two container formats parse their OPC ZIP package directly to CoreModel
+(ceradoc-rs#31); ODT is input-only, DOCX also serializes a package:
+
+| Method | Input | Output |
+| --- | --- | --- |
+| `parse_odt_to_core(input)` | ODT package bytes | CoreModel hub JSON |
+| `parse_docx_to_core(input)` | DOCX package bytes | CoreModel hub JSON |
+| `core_to_docx(core_json)` | CoreModel hub JSON | DOCX package bytes |
+
 The three `convert_*_to_html` methods, plus `parse_html_to_core` and
 `core_to_html`, exist everywhere except Windows, where the engine compiles the
 HTML layer out.

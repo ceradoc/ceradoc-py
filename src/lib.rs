@@ -5,7 +5,7 @@ use std::collections::HashMap;
 
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
-use pyo3::types::PyDict;
+use pyo3::types::{PyBytes, PyDict};
 use serde_json::Value;
 
 /// The sealed AsciiDoc artifact shipped with the package; used when no
@@ -347,6 +347,33 @@ impl Ceradoc {
     fn core_to_mirror(&self, core_json: &str) -> PyResult<String> {
         let core = parse_json(core_json, "core")?;
         to_json(&ceradoc_core::mirror::core_to_mirror(&core).map_err(PyValueError::new_err)?)
+    }
+
+    // ---- ODT and DOCX container lanes (ceradoc-rs#31) ----
+
+    /// Parse an ODT package (ZIP bytes) into the CoreModel hub JSON.
+    fn parse_odt_to_core(&self, input: &Bound<'_, PyBytes>) -> PyResult<String> {
+        let value =
+            ceradoc_core::odt_to_core(input.as_bytes()).map_err(PyValueError::new_err)?;
+        to_json(&value)
+    }
+
+    /// Parse a DOCX package (ZIP bytes) into the CoreModel hub JSON.
+    fn parse_docx_to_core(&self, input: &Bound<'_, PyBytes>) -> PyResult<String> {
+        let value =
+            ceradoc_core::docx_to_core(input.as_bytes()).map_err(PyValueError::new_err)?;
+        to_json(&value)
+    }
+
+    /// Serialize CoreModel hub JSON text to DOCX package bytes.
+    fn core_to_docx<'py>(
+        &self,
+        py: Python<'py>,
+        core_json: &str,
+    ) -> PyResult<Bound<'py, PyBytes>> {
+        let core = parse_json(core_json, "core")?;
+        let bytes = ceradoc_core::core_to_docx(&core).map_err(PyValueError::new_err)?;
+        Ok(PyBytes::new_bound(py, &bytes))
     }
 
     // ---- Batch ----
