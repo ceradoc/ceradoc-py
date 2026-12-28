@@ -925,7 +925,7 @@ sections:
           - model: TextElement
             source_line: 2
             content:
-            - ": covered (native lane; 118 vectors)"
+            - ": covered (native lane; 124 vectors)"
             line_break: ''
           - model: Inline::HardLineBreak
             source_line: 2
@@ -941,7 +941,7 @@ sections:
           - model: TextElement
             source_line: 3
             content:
-            - ": covered (native lane; 118 vectors)"
+            - ": covered (native lane; 124 vectors)"
             line_break: ''
           line_break: ''
         repeat: false

@@ -192,7 +192,7 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Field "
+                          "text": "Field"
                         }
                       },
                       {
@@ -210,7 +210,7 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Measured "
+                          "text": "Measured"
                         }
                       },
                       {
@@ -228,7 +228,7 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Runner "
+                          "text": "Runner"
                         }
                       },
                       {
@@ -246,7 +246,7 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "OS "
+                          "text": "OS"
                         }
                       },
                       {
@@ -264,7 +264,7 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "CPU "
+                          "text": "CPU"
                         }
                       },
                       {
@@ -282,7 +282,7 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Ruby "
+                          "text": "Ruby"
                         }
                       },
                       {
@@ -300,7 +300,7 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Rust "
+                          "text": "Rust"
                         }
                       },
                       {
@@ -318,7 +318,7 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Node "
+                          "text": "Node"
                         }
                       },
                       {
@@ -336,7 +336,7 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Python "
+                          "text": "Python"
                         }
                       },
                       {
@@ -354,7 +354,7 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "ceradoc gem "
+                          "text": "ceradoc gem"
                         }
                       },
                       {
@@ -372,7 +372,7 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Engine (`ceradoc-rs` rev) "
+                          "text": "Engine (`ceradoc-rs` rev)"
                         }
                       },
                       {
@@ -390,7 +390,7 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Comparator: asciidoctor "
+                          "text": "Comparator: asciidoctor"
                         }
                       },
                       {
@@ -408,7 +408,7 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Comparator: commonmarker "
+                          "text": "Comparator: commonmarker"
                         }
                       },
                       {
@@ -426,7 +426,7 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Comparator: pandoc "
+                          "text": "Comparator: pandoc"
                         }
                       },
                       {
@@ -444,7 +444,7 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Calibration "
+                          "text": "Calibration"
                         }
                       },
                       {
@@ -462,7 +462,7 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Corpus commit "
+                          "text": "Corpus commit"
                         }
                       },
                       {
@@ -529,25 +529,25 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Format "
+                          "text": "Format"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Corpus "
+                          "text": "Corpus"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Documents "
+                          "text": "Documents"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Bytes "
+                          "text": "Bytes"
                         }
                       },
                       {
@@ -565,25 +565,25 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "asciidoc "
+                          "text": "asciidoc"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "fixtures "
+                          "text": "fixtures"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "98 "
+                          "text": "98"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "513036 "
+                          "text": "513036"
                         }
                       },
                       {
@@ -601,25 +601,25 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "asciidoc "
+                          "text": "asciidoc"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "vectors "
+                          "text": "vectors"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "116 "
+                          "text": "116"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "478029 "
+                          "text": "478029"
                         }
                       },
                       {
@@ -637,25 +637,25 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "asciidoc "
+                          "text": "asciidoc"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "synthetic-1mb "
+                          "text": "synthetic-1mb"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "1 "
+                          "text": "1"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "1049800 "
+                          "text": "1049800"
                         }
                       },
                       {
@@ -673,25 +673,25 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "markdown "
+                          "text": "markdown"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "fixtures "
+                          "text": "fixtures"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "231 "
+                          "text": "231"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "88202 "
+                          "text": "88202"
                         }
                       },
                       {
@@ -709,25 +709,25 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "markdown "
+                          "text": "markdown"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "vectors "
+                          "text": "vectors"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "250 "
+                          "text": "250"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "87357 "
+                          "text": "87357"
                         }
                       },
                       {
@@ -745,25 +745,25 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "markdown "
+                          "text": "markdown"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "synthetic-1mb "
+                          "text": "synthetic-1mb"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "1 "
+                          "text": "1"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "1049526 "
+                          "text": "1049526"
                         }
                       },
                       {
@@ -1214,31 +1214,31 @@
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "Runtime "
+                                "text": "Runtime"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "Stage "
+                                "text": "Stage"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "MB/s "
+                                "text": "MB/s"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "Budget "
+                                "text": "Budget"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "Verdict "
+                                "text": "Verdict"
                               }
                             },
                             {
@@ -1318,31 +1318,31 @@
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "Runtime "
+                                "text": "Runtime"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "Stage "
+                                "text": "Stage"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "MB/s "
+                                "text": "MB/s"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "Budget "
+                                "text": "Budget"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "Verdict "
+                                "text": "Verdict"
                               }
                             },
                             {
@@ -1422,31 +1422,31 @@
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "Runtime "
+                                "text": "Runtime"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "Stage "
+                                "text": "Stage"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "MB/s "
+                                "text": "MB/s"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "Budget "
+                                "text": "Budget"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "Verdict "
+                                "text": "Verdict"
                               }
                             },
                             {
@@ -1537,31 +1537,31 @@
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "Runtime "
+                                "text": "Runtime"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "Stage "
+                                "text": "Stage"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "MB/s "
+                                "text": "MB/s"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "Budget "
+                                "text": "Budget"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "Verdict "
+                                "text": "Verdict"
                               }
                             },
                             {
@@ -1641,31 +1641,31 @@
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "Runtime "
+                                "text": "Runtime"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "Stage "
+                                "text": "Stage"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "MB/s "
+                                "text": "MB/s"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "Budget "
+                                "text": "Budget"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "Verdict "
+                                "text": "Verdict"
                               }
                             },
                             {
@@ -1745,31 +1745,31 @@
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "Runtime "
+                                "text": "Runtime"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "Stage "
+                                "text": "Stage"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "MB/s "
+                                "text": "MB/s"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "Budget "
+                                "text": "Budget"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "Verdict "
+                                "text": "Verdict"
                               }
                             },
                             {
@@ -1862,31 +1862,31 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Format "
+                          "text": "Format"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Corpus "
+                          "text": "Corpus"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Stage "
+                          "text": "Stage"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Ruby native MB/s "
+                          "text": "Ruby native MB/s"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Rust MB/s "
+                          "text": "Rust MB/s"
                         }
                       },
                       {
@@ -1904,31 +1904,31 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "asciidoc "
+                          "text": "asciidoc"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "fixtures "
+                          "text": "fixtures"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "parse "
+                          "text": "parse"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.06 "
+                          "text": "0.06"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.26 "
+                          "text": "0.26"
                         }
                       },
                       {
@@ -1946,31 +1946,31 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "asciidoc "
+                          "text": "asciidoc"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "fixtures "
+                          "text": "fixtures"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "parse → CoreModel "
+                          "text": "parse → CoreModel"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.06 "
+                          "text": "0.06"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.14 "
+                          "text": "0.14"
                         }
                       },
                       {
@@ -1988,73 +1988,31 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "asciidoc "
+                          "text": "asciidoc"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "fixtures "
+                          "text": "fixtures"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "serialize "
+                          "text": "serialize"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.39 "
+                          "text": "0.39"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "1.32 "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "0.29x"
-                        }
-                      }
-                    ]
-                  }
-                },
-                {
-                  "row": {
-                    "cells": [
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "asciidoc "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "fixtures "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "convert → Markdown "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "0.06 "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "0.20 "
+                          "text": "1.32"
                         }
                       },
                       {
@@ -2072,73 +2030,31 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "asciidoc "
+                          "text": "asciidoc"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "vectors "
+                          "text": "fixtures"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "parse "
+                          "text": "convert → Markdown"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.06 "
+                          "text": "0.06"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.21 "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "0.29x"
-                        }
-                      }
-                    ]
-                  }
-                },
-                {
-                  "row": {
-                    "cells": [
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "asciidoc "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "vectors "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "parse → CoreModel "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "0.06 "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "0.22 "
+                          "text": "0.20"
                         }
                       },
                       {
@@ -2156,31 +2072,115 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "asciidoc "
+                          "text": "asciidoc"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "vectors "
+                          "text": "vectors"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "serialize "
+                          "text": "parse"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.46 "
+                          "text": "0.06"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "2.77 "
+                          "text": "0.21"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "0.29x"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "row": {
+                    "cells": [
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "asciidoc"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "vectors"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "parse → CoreModel"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "0.06"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "0.22"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "0.29x"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "row": {
+                    "cells": [
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "asciidoc"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "vectors"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "serialize"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "0.46"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "2.77"
                         }
                       },
                       {
@@ -2198,31 +2198,31 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "asciidoc "
+                          "text": "asciidoc"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "vectors "
+                          "text": "vectors"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "convert → Markdown "
+                          "text": "convert → Markdown"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.15 "
+                          "text": "0.15"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.19 "
+                          "text": "0.19"
                         }
                       },
                       {
@@ -2240,31 +2240,31 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "asciidoc "
+                          "text": "asciidoc"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "synthetic-1mb "
+                          "text": "synthetic-1mb"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "parse "
+                          "text": "parse"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.03 "
+                          "text": "0.03"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.07 "
+                          "text": "0.07"
                         }
                       },
                       {
@@ -2282,31 +2282,31 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "asciidoc "
+                          "text": "asciidoc"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "synthetic-1mb "
+                          "text": "synthetic-1mb"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "parse → CoreModel "
+                          "text": "parse → CoreModel"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.04 "
+                          "text": "0.04"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.06 "
+                          "text": "0.06"
                         }
                       },
                       {
@@ -2324,31 +2324,31 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "asciidoc "
+                          "text": "asciidoc"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "synthetic-1mb "
+                          "text": "synthetic-1mb"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "serialize "
+                          "text": "serialize"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.37 "
+                          "text": "0.37"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "3.61 "
+                          "text": "3.61"
                         }
                       },
                       {
@@ -2366,31 +2366,31 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "asciidoc "
+                          "text": "asciidoc"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "synthetic-1mb "
+                          "text": "synthetic-1mb"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "convert → Markdown "
+                          "text": "convert → Markdown"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.05 "
+                          "text": "0.05"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.06 "
+                          "text": "0.06"
                         }
                       },
                       {
@@ -2408,31 +2408,31 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "markdown "
+                          "text": "markdown"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "fixtures "
+                          "text": "fixtures"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "parse "
+                          "text": "parse"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.05 "
+                          "text": "0.05"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.25 "
+                          "text": "0.25"
                         }
                       },
                       {
@@ -2450,31 +2450,31 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "markdown "
+                          "text": "markdown"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "fixtures "
+                          "text": "fixtures"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "parse → CoreModel "
+                          "text": "parse → CoreModel"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.01 "
+                          "text": "0.01"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.27 "
+                          "text": "0.27"
                         }
                       },
                       {
@@ -2492,31 +2492,31 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "markdown "
+                          "text": "markdown"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "fixtures "
+                          "text": "fixtures"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "serialize "
+                          "text": "serialize"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.05 "
+                          "text": "0.05"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "7.50 "
+                          "text": "7.50"
                         }
                       },
                       {
@@ -2534,31 +2534,31 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "markdown "
+                          "text": "markdown"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "fixtures "
+                          "text": "fixtures"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "convert → AsciiDoc "
+                          "text": "convert → AsciiDoc"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.11 "
+                          "text": "0.11"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.22 "
+                          "text": "0.22"
                         }
                       },
                       {
@@ -2576,31 +2576,31 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "markdown "
+                          "text": "markdown"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "vectors "
+                          "text": "vectors"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "parse "
+                          "text": "parse"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.06 "
+                          "text": "0.06"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.30 "
+                          "text": "0.30"
                         }
                       },
                       {
@@ -2618,31 +2618,31 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "markdown "
+                          "text": "markdown"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "vectors "
+                          "text": "vectors"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "parse → CoreModel "
+                          "text": "parse → CoreModel"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.02 "
+                          "text": "0.02"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.27 "
+                          "text": "0.27"
                         }
                       },
                       {
@@ -2660,31 +2660,31 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "markdown "
+                          "text": "markdown"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "vectors "
+                          "text": "vectors"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "serialize "
+                          "text": "serialize"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.07 "
+                          "text": "0.07"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "7.57 "
+                          "text": "7.57"
                         }
                       },
                       {
@@ -2702,31 +2702,31 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "markdown "
+                          "text": "markdown"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "vectors "
+                          "text": "vectors"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "convert → AsciiDoc "
+                          "text": "convert → AsciiDoc"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.13 "
+                          "text": "0.13"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.21 "
+                          "text": "0.21"
                         }
                       },
                       {
@@ -2744,31 +2744,31 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "markdown "
+                          "text": "markdown"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "synthetic-1mb "
+                          "text": "synthetic-1mb"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "parse "
+                          "text": "parse"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.10 "
+                          "text": "0.10"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.24 "
+                          "text": "0.24"
                         }
                       },
                       {
@@ -2786,31 +2786,31 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "markdown "
+                          "text": "markdown"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "synthetic-1mb "
+                          "text": "synthetic-1mb"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "parse → CoreModel "
+                          "text": "parse → CoreModel"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.03 "
+                          "text": "0.03"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.26 "
+                          "text": "0.26"
                         }
                       },
                       {
@@ -2828,31 +2828,31 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "markdown "
+                          "text": "markdown"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "synthetic-1mb "
+                          "text": "synthetic-1mb"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "serialize "
+                          "text": "serialize"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.15 "
+                          "text": "0.15"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "11.25 "
+                          "text": "11.25"
                         }
                       },
                       {
@@ -2870,31 +2870,31 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "markdown "
+                          "text": "markdown"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "synthetic-1mb "
+                          "text": "synthetic-1mb"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "convert → AsciiDoc "
+                          "text": "convert → AsciiDoc"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.10 "
+                          "text": "0.10"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.20 "
+                          "text": "0.20"
                         }
                       },
                       {
@@ -3008,25 +3008,25 @@
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "Tool "
+                                "text": "Tool"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "Version "
+                                "text": "Version"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "fixtures "
+                                "text": "fixtures"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "vectors "
+                                "text": "vectors"
                               }
                             },
                             {
@@ -3044,25 +3044,25 @@
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "Ceradoc Ruby (native) "
+                                "text": "Ceradoc Ruby (native)"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "3.0.35 "
+                                "text": "3.0.35"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "0.04 "
+                                "text": "0.04"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": " 0.07 "
+                                "text": " 0.07"
                               }
                             },
                             {
@@ -3080,25 +3080,25 @@
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "Ceradoc Rust "
+                                "text": "Ceradoc Rust"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "engine 1be60b279d47 "
+                                "text": "engine 1be60b279d47"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "0.20 "
+                                "text": "0.20"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": " 0.13 "
+                                "text": " 0.13"
                               }
                             },
                             {
@@ -3116,25 +3116,25 @@
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "asciidoctor "
+                                "text": "asciidoctor"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "2.0.26 "
+                                "text": "2.0.26"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "1.60 "
+                                "text": "1.60"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": " 2.29 "
+                                "text": " 2.29"
                               }
                             },
                             {
@@ -3152,25 +3152,25 @@
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "pandoc (`--from asciidoc`) "
+                                "text": "pandoc (`--from asciidoc`)"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "3.11 "
+                                "text": "3.11"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "0.00 "
+                                "text": "0.00"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": " 0.00 "
+                                "text": " 0.00"
                               }
                             },
                             {
@@ -3250,25 +3250,25 @@
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "Tool "
+                                "text": "Tool"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "Version "
+                                "text": "Version"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "fixtures "
+                                "text": "fixtures"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "vectors "
+                                "text": "vectors"
                               }
                             },
                             {
@@ -3286,25 +3286,25 @@
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "Ceradoc Ruby (native) "
+                                "text": "Ceradoc Ruby (native)"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "3.0.35 "
+                                "text": "3.0.35"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "0.02 "
+                                "text": "0.02"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": " 0.02 "
+                                "text": " 0.02"
                               }
                             },
                             {
@@ -3322,25 +3322,25 @@
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "Ceradoc Rust "
+                                "text": "Ceradoc Rust"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "engine 1be60b279d47 "
+                                "text": "engine 1be60b279d47"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "0.28 "
+                                "text": "0.28"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": " 0.26 "
+                                "text": " 0.26"
                               }
                             },
                             {
@@ -3358,25 +3358,25 @@
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "commonmarker "
+                                "text": "commonmarker"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "3.1.0 "
+                                "text": "3.1.0"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "34.31 "
+                                "text": "34.31"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": " 45.78 "
+                                "text": " 45.78"
                               }
                             },
                             {
@@ -3394,25 +3394,25 @@
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "pandoc (`--from markdown`) "
+                                "text": "pandoc (`--from markdown`)"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "3.11 "
+                                "text": "3.11"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": "0.13 "
+                                "text": "0.13"
                               }
                             },
                             {
                               "cell": {
                                 "cell_format": null,
-                                "text": " 0.00 "
+                                "text": " 0.00"
                               }
                             },
                             {
@@ -3563,43 +3563,43 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Runtime "
+                          "text": "Runtime"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Format "
+                          "text": "Format"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Corpus "
+                          "text": "Corpus"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Stage "
+                          "text": "Stage"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Baseline MB/s "
+                          "text": "Baseline MB/s"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Current MB/s "
+                          "text": "Current MB/s"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Δ "
+                          "text": "Δ"
                         }
                       },
                       {
@@ -3617,97 +3617,43 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "ruby-native "
+                          "text": "ruby-native"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "asciidoc "
+                          "text": "asciidoc"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "fixtures "
+                          "text": "fixtures"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "convert → Markdown "
+                          "text": "convert → Markdown"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "— "
+                          "text": "—"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.06 "
+                          "text": "0.06"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "— "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "seed"
-                        }
-                      }
-                    ]
-                  }
-                },
-                {
-                  "row": {
-                    "cells": [
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "ruby-native "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "asciidoc "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "fixtures "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "convert → HTML "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "— "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "0.04 "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "— "
+                          "text": "—"
                         }
                       },
                       {
@@ -3725,97 +3671,43 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "ruby-native "
+                          "text": "ruby-native"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "asciidoc "
+                          "text": "asciidoc"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "vectors "
+                          "text": "fixtures"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "convert → Markdown "
+                          "text": "convert → HTML"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "— "
+                          "text": "—"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.15 "
+                          "text": "0.04"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "— "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "seed"
-                        }
-                      }
-                    ]
-                  }
-                },
-                {
-                  "row": {
-                    "cells": [
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "ruby-native "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "asciidoc "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "vectors "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "convert → HTML "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "— "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "0.07 "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "— "
+                          "text": "—"
                         }
                       },
                       {
@@ -3833,97 +3725,43 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "ruby-native "
+                          "text": "ruby-native"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "asciidoc "
+                          "text": "asciidoc"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "synthetic-1mb "
+                          "text": "vectors"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "convert → Markdown "
+                          "text": "convert → Markdown"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "— "
+                          "text": "—"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.05 "
+                          "text": "0.15"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "— "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "seed"
-                        }
-                      }
-                    ]
-                  }
-                },
-                {
-                  "row": {
-                    "cells": [
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "ruby-native "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "asciidoc "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "synthetic-1mb "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "convert → HTML "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "— "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "0.03 "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "— "
+                          "text": "—"
                         }
                       },
                       {
@@ -3941,97 +3779,43 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "ruby-native "
+                          "text": "ruby-native"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "markdown "
+                          "text": "asciidoc"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "fixtures "
+                          "text": "vectors"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "convert → AsciiDoc "
+                          "text": "convert → HTML"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "— "
+                          "text": "—"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.11 "
+                          "text": "0.07"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "— "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "seed"
-                        }
-                      }
-                    ]
-                  }
-                },
-                {
-                  "row": {
-                    "cells": [
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "ruby-native "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "markdown "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "fixtures "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "convert → HTML "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "— "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "0.02 "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "— "
+                          "text": "—"
                         }
                       },
                       {
@@ -4049,97 +3833,43 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "ruby-native "
+                          "text": "ruby-native"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "markdown "
+                          "text": "asciidoc"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "vectors "
+                          "text": "synthetic-1mb"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "convert → AsciiDoc "
+                          "text": "convert → Markdown"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "— "
+                          "text": "—"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.13 "
+                          "text": "0.05"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "— "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "seed"
-                        }
-                      }
-                    ]
-                  }
-                },
-                {
-                  "row": {
-                    "cells": [
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "ruby-native "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "markdown "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "vectors "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "convert → HTML "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "— "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "0.02 "
-                        }
-                      },
-                      {
-                        "cell": {
-                          "cell_format": null,
-                          "text": "— "
+                          "text": "—"
                         }
                       },
                       {
@@ -4157,43 +3887,43 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "ruby-native "
+                          "text": "ruby-native"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "markdown "
+                          "text": "asciidoc"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "synthetic-1mb "
+                          "text": "synthetic-1mb"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "convert → AsciiDoc "
+                          "text": "convert → HTML"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "— "
+                          "text": "—"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.10 "
+                          "text": "0.03"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "— "
+                          "text": "—"
                         }
                       },
                       {
@@ -4211,43 +3941,313 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "ruby-native "
+                          "text": "ruby-native"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "markdown "
+                          "text": "markdown"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "synthetic-1mb "
+                          "text": "fixtures"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "convert → HTML "
+                          "text": "convert → AsciiDoc"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "— "
+                          "text": "—"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "0.03 "
+                          "text": "0.11"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "— "
+                          "text": "—"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "seed"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "row": {
+                    "cells": [
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "ruby-native"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "markdown"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "fixtures"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "convert → HTML"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "—"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "0.02"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "—"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "seed"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "row": {
+                    "cells": [
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "ruby-native"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "markdown"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "vectors"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "convert → AsciiDoc"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "—"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "0.13"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "—"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "seed"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "row": {
+                    "cells": [
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "ruby-native"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "markdown"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "vectors"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "convert → HTML"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "—"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "0.02"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "—"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "seed"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "row": {
+                    "cells": [
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "ruby-native"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "markdown"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "synthetic-1mb"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "convert → AsciiDoc"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "—"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "0.10"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "—"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "seed"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "row": {
+                    "cells": [
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "ruby-native"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "markdown"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "synthetic-1mb"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "convert → HTML"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "—"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "0.03"
+                        }
+                      },
+                      {
+                        "cell": {
+                          "cell_format": null,
+                          "text": "—"
                         }
                       },
                       {

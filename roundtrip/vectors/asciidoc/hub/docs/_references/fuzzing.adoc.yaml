@@ -452,6 +452,9 @@ children:
         content: deletes a random block delimiter line and every line after it
         header: false
       header: false
+    cols:
+    - '1'
+    - '3'
   - type: ParagraphBlock
     source_line: 72
     children:
@@ -566,6 +569,9 @@ children:
         content: the serialized output is not a fixed point of parse+serialize
         header: false
       header: false
+    cols:
+    - '1'
+    - '3'
   - type: ParagraphBlock
     source_line: 94
     children:

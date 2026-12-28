@@ -14,8 +14,9 @@ and how to tell a runner-capacity cancellation from a test failure.
 == Lanes
 
 The pull-request lanes are the workflows under `.github/workflows/`: the `rake`
-matrix (`rake.yml`) runs the gem suites on Ruby 3.3, 3.4, 4.0 and 4.1 on Linux,
-macOS and Windows; `roundtrip.yml` runs the sealed vector suite; `rubocop.yml`,
+matrix (`rake.yml`) runs the gem suites on Ruby 3.3, 3.4, 4.0 and 4.1 on Linux
+and macOS and on 3.3, 3.4 and 4.0 on Windows; `roundtrip.yml` runs the sealed
+vector suite; `rubocop.yml`,
 `docs.yml`, `links.yml`, `markdown-generated.yml`, `full-pipeline-parity.yml`,
 `engine-differential.yml`, `performance.yml`, `bundle-audit.yml` and
 `ceradoc-native.yml` cover their named areas. `gem-build.yml` builds the native
@@ -60,9 +61,8 @@ leg that loads the cross-built arm64-darwin 4.1 bundle — the one a broken dock
 cross link escaped through in 3.0.36 (#679). See the
 Ruby Version Support table and the "Ruby 4.1 in CI" and "Ruby 4.1 on macOS"
 sections in the Feature Matrix (`feature-matrix.adoc`) for what each platform
-loads, and the workarounds the daily `ruby-41-readiness` check still watches
-(`rake-compiler-dock#222` for the cross-build image and `ruby/setup-ruby`'s
-Windows manifest).
+loads, and the workaround the daily `ruby-41-readiness` check still watches
+(`rake-compiler-dock#222` for the cross-build image).
 
 == Dependency resolution
 

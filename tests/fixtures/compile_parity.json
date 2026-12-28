@@ -1,9 +1,9 @@
 {
   "compiler": "parsanol-ruby 1.8.18",
   "asciidoc": {
-    "source_hash": "2807901c63b998ee458044d2ffdaecae4d996ea27506bae3c33c274de234c122",
-    "semantics_hash": "sha256:b8f83b313729cc2ce7d8043f16854a0207775500190892d7b989cf98424e20fb",
-    "checksum": "sha256:6743bcf8672c7e4e22a9a11b0206613037ee7988a0db2f3c7d1f6c0f26e2d6b4"
+    "source_hash": "a5e1575bd87ec85427471ed5b0b3598452d1de217ae006dcde8ff913756964e6",
+    "semantics_hash": "sha256:17aeaf9d3e13bbffdf2aa0339ae298574daca5f3112079e5e4cb05a69808660b",
+    "checksum": "sha256:dbcc476a0c86968d2d53af662435b4d331bd10307f767f117946a68260ddb752"
   },
   "markdown": {
     "source_hash": "1b4611369e70d64f8078308c24edfdec0e6e6da1f28991d057a14d76c56fbbbf",
