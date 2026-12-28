@@ -44,6 +44,8 @@ CORPUS_URL = "https://codeload.github.com/{repo}/tar.gz/{ref}"
 LAYERS = ("hub", "format-model", "mirror")
 # The reach key that names each layer of `native_reach`.
 REACH_KEY = {"format-model": "parse", "hub": "hub", "mirror": "mirror"}
+# Formats whose vector inputs are container packages (ZIP bytes), not UTF-8 text.
+BINARY_FORMATS = {"odt", "docx"}
 
 
 def sha256_hex(data):
@@ -132,49 +134,53 @@ def check_checksum(messages, kind, relative, data, expected):
         )
 
 
-def parse_hub(engine, fmt, input_text):
+def parse_hub(engine, fmt, input_data):
     """Parse one source format to the CoreModel hub JSON."""
+    if fmt == "odt":
+        return engine.parse_odt_to_core(input_data)
+    if fmt == "docx":
+        return engine.parse_docx_to_core(input_data)
     if fmt == "asciidoc":
-        return engine.parse_to_core(input_text)
+        return engine.parse_to_core(input_data)
     if fmt == "markdown":
-        return engine.parse_markdown_to_core(input_text)
+        return engine.parse_markdown_to_core(input_data)
     if fmt == "selagraph":
-        return engine.parse_selagraph_to_core(input_text)
+        return engine.parse_selagraph_to_core(input_data)
     if fmt == "latex":
-        return engine.parse_latex_to_core(input_text)
+        return engine.parse_latex_to_core(input_data)
     if fmt == "rst":
-        return engine.parse_rst_to_core(input_text)
+        return engine.parse_rst_to_core(input_data)
     if fmt == "html":
-        return engine.parse_html_to_core(input_text)
+        return engine.parse_html_to_core(input_data)
     raise ValueError(f"no native lane parse for hub/{fmt}")
 
 
-def parse_model(engine, entry, input_text):
+def parse_model(engine, entry, input_data):
     layer = entry["layer"]
     fmt = entry["format"]
     if layer == "hub":
-        return parse_hub(engine, fmt, input_text)
+        return parse_hub(engine, fmt, input_data)
     if layer == "mirror":
         # Serializer-side lane: parse the source format to the hub, then
         # project the CoreModel through the engine's Mirror serializer.
-        return engine.core_to_mirror(parse_hub(engine, fmt, input_text))
+        return engine.core_to_mirror(parse_hub(engine, fmt, input_data))
     if layer == "format-model":
         if fmt == "asciidoc":
-            return engine.parse("document", input_text)
+            return engine.parse("document", input_data)
         if fmt == "markdown":
-            return engine.parse_markdown(input_text)
+            return engine.parse_markdown(input_data)
         if fmt == "selagraph":
-            return engine.parse_selagraph(input_text)
+            return engine.parse_selagraph(input_data)
         if fmt == "latex":
-            return engine.parse_latex(input_text)
+            return engine.parse_latex(input_data)
         if fmt == "rst":
-            return engine.parse_rst(input_text)
+            return engine.parse_rst(input_data)
     raise ValueError(f"no native lane parse for {layer}/{fmt}")
 
 
-def check_model(engine, entry, input_text, sealed_text, messages):
+def check_model(engine, entry, input_data, sealed_text, messages):
     try:
-        actual_text = parse_model(engine, entry, input_text)
+        actual_text = parse_model(engine, entry, input_data)
     except Exception as exc:  # noqa: BLE001 - report, never crash the sweep
         messages.append(f"parse failed: {exc}")
         return
@@ -242,7 +248,10 @@ def evaluate(vectors_dir, engine):
         yaml_bytes = read_bytes(
             vectors_dir, entry["sealed"]["yaml"], messages, "sealed yaml"
         )
-        input_text = decode_text(input_bytes, entry["input"], messages, "input")
+        if entry["format"] in BINARY_FORMATS:
+            input_payload = input_bytes
+        else:
+            input_payload = decode_text(input_bytes, entry["input"], messages, "input")
         sealed_text = decode_text(
             sealed_bytes, entry["sealed"]["json"], messages, "sealed json"
         )
@@ -265,8 +274,8 @@ def evaluate(vectors_dir, engine):
         # Coverage is decided per (format, layer), from the manifest.
         if covers(native_reach, entry):
             checked += 1
-            if input_text is not None and sealed_text is not None:
-                check_model(engine, entry, input_text, sealed_text, messages)
+            if input_payload is not None and sealed_text is not None:
+                check_model(engine, entry, input_payload, sealed_text, messages)
             counts = per_lane.setdefault((entry["format"], entry["layer"]), [0, 0])
             if messages:
                 counts[1] += 1

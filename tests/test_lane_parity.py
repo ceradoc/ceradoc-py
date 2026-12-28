@@ -163,8 +163,74 @@ def main() -> int:
 
         counts[lane] = checked
 
+    # ODT and DOCX container lanes (ceradoc-rs#31): replay the engine's
+    # package fixtures against the Ruby lane's CoreModel JSON; DOCX also
+    # round-trips through core_to_docx to the Ruby serialize golden.
+    container_counts = {"odt": 0, "docx": 0}
+    for odt_path in sorted(FIXTURES_DIR.glob("odt_*.odt")):
+        name = odt_path.stem
+        expected_text = (FIXTURES_DIR / f"{name}.core.json").read_text(
+            encoding="utf-8"
+        )
+        try:
+            actual_text = core.parse_odt_to_core(odt_path.read_bytes())
+        except Exception as exc:  # noqa: BLE001
+            failures.append(f"odt {name}: parse failed: {exc}")
+            continue
+        diff = first_difference(json.loads(actual_text), json.loads(expected_text))
+        if diff:
+            failures.append(f"odt {name} to_core at {diff}")
+            continue
+        if ceradoc.conformance_canonical(actual_text) != ceradoc.conformance_canonical(
+            expected_text
+        ):
+            failures.append(f"odt {name}: canonical JSON differs from Ruby")
+            continue
+        container_counts["odt"] += 1
+
+    for docx_path in sorted(FIXTURES_DIR.glob("docx_*.docx")):
+        name = docx_path.stem
+        expected_text = (FIXTURES_DIR / f"{name}.core.json").read_text(
+            encoding="utf-8"
+        )
+        try:
+            actual_text = core.parse_docx_to_core(docx_path.read_bytes())
+        except Exception as exc:  # noqa: BLE001
+            failures.append(f"docx {name}: parse failed: {exc}")
+            continue
+        diff = first_difference(json.loads(actual_text), json.loads(expected_text))
+        if diff:
+            failures.append(f"docx {name} to_core at {diff}")
+            continue
+        if ceradoc.conformance_canonical(actual_text) != ceradoc.conformance_canonical(
+            expected_text
+        ):
+            failures.append(f"docx {name}: canonical JSON differs from Ruby")
+            continue
+        roundtrip_expected = json.loads(
+            (FIXTURES_DIR / f"{name}.roundtrip.core.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        try:
+            package = core.core_to_docx(actual_text)
+            if not isinstance(package, (bytes, bytearray)):
+                failures.append(f"docx {name}: core_to_docx did not return bytes")
+                continue
+            reparsed_text = core.parse_docx_to_core(package)
+        except Exception as exc:  # noqa: BLE001
+            failures.append(f"docx {name}: roundtrip failed: {exc}")
+            continue
+        diff = first_difference(json.loads(reparsed_text), roundtrip_expected)
+        if diff:
+            failures.append(f"docx {name} roundtrip at {diff}")
+            continue
+        container_counts["docx"] += 1
+
     for lane, checked in counts.items():
         print(f"lane {lane}: {checked} hub vectors conform (to_core + serialize)")
+    for lane, checked in container_counts.items():
+        print(f"lane {lane}: {checked} package fixtures conform (to_core + serialize)")
     if failures:
         print(f"\n{len(failures)} failure(s):", file=sys.stderr)
         for failure in failures:
