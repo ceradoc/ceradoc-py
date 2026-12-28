@@ -86,8 +86,8 @@ parse lane.
 |✓
 |✓
 |Cross-runtime parity at both layers: the engine's parse and its CoreModel transform + serializer are compared with the Ruby lane, vector by vector. +
-`asciidoc/format-model`: covered (native lane; 118 vectors) +
-`asciidoc/hub`: covered (native lane; 118 vectors)
+`asciidoc/format-model`: covered (native lane; 124 vectors) +
+`asciidoc/hub`: covered (native lane; 124 vectors)
 
 |LaTeX
 |✓

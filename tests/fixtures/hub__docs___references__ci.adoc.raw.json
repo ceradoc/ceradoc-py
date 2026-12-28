@@ -108,7 +108,7 @@
                       ]
                     },
                     {
-                      "text": ") runs the gem suites on Ruby 3.3, 3.4, 4.0 and 4.1 on Linux,"
+                      "text": ") runs the gem suites on Ruby 3.3, 3.4, 4.0 and 4.1 on Linux"
                     }
                   ],
                   "line_break": "\n"
@@ -116,7 +116,7 @@
                 {
                   "text": [
                     {
-                      "text": "macOS and Windows; "
+                      "text": "and macOS and on 3.3, 3.4 and 4.0 on Windows; "
                     },
                     {
                       "monospace_constrained": [
@@ -126,7 +126,15 @@
                       ]
                     },
                     {
-                      "text": " runs the sealed vector suite; "
+                      "text": " runs the sealed"
+                    }
+                  ],
+                  "line_break": "\n"
+                },
+                {
+                  "text": [
+                    {
+                      "text": "vector suite; "
                     },
                     {
                       "monospace_constrained": [
@@ -681,7 +689,7 @@
                 {
                   "text": [
                     {
-                      "text": "loads, and the workarounds the daily "
+                      "text": "loads, and the workaround the daily "
                     },
                     {
                       "monospace_constrained": [
@@ -709,23 +717,9 @@
                       ]
                     },
                     {
-                      "text": " for the cross-build image and "
-                    },
-                    {
-                      "monospace_constrained": [
-                        {
-                          "text": "ruby/setup-ruby"
-                        }
-                      ]
-                    },
-                    {
-                      "text": "'s"
+                      "text": " for the cross-build image)."
                     }
                   ],
-                  "line_break": "\n"
-                },
-                {
-                  "text": "Windows manifest).",
                   "line_break": "\n"
                 }
               ]
