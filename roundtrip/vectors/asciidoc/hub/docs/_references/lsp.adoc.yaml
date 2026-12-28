@@ -559,6 +559,10 @@ children:
         content: ".sel"
         header: false
       header: false
+    cols:
+    - '1'
+    - '2'
+    - '2'
   - type: ParagraphBlock
     source_line: 84
     children:

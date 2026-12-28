@@ -355,6 +355,10 @@ children:
           content: There the blanks are the author's content, not layout.
           header: false
         header: false
+      cols:
+      - '1'
+      - '3'
+      - '3'
     - type: ParagraphBlock
       source_line: 57
       children:
@@ -561,6 +565,9 @@ children:
           content: A delimited block (--, ++++, _____, ====, ~~~~).
           header: false
         header: false
+      cols:
+      - '1'
+      - '3'
 - type: SectionElement
   id: _the_cli_contract
   title: The CLI contract
@@ -956,6 +963,10 @@ children:
           content: warning
           header: false
         header: false
+      cols:
+      - '1'
+      - '4'
+      - '1'
   - type: SectionElement
     id: _rule_sets_latex
     title: LaTeX
@@ -1084,6 +1095,10 @@ children:
           content: error
           header: false
         header: false
+      cols:
+      - '1'
+      - '4'
+      - '1'
   - type: SectionElement
     id: _rule_sets_restructuredtext
     title: reStructuredText
@@ -1245,6 +1260,10 @@ children:
           content: warning
           header: false
         header: false
+      cols:
+      - '1'
+      - '4'
+      - '1'
   - type: SectionElement
     id: _rule_sets_selagraph
     title: Selagraph
@@ -1395,6 +1414,10 @@ children:
           content: error
           header: false
         header: false
+      cols:
+      - '1'
+      - '4'
+      - '1'
 - type: SectionElement
   id: _adding_a_formatter_or_a_rule
   title: Adding a formatter or a rule

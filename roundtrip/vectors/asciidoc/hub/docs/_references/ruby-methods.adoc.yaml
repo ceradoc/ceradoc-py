@@ -115,6 +115,7 @@ children:
         - Hash - Document attributes
         attached_children: []
     - type: ParagraphBlock
+      title: Returns
       source_line: 25
       children:
       - type: MonospaceElement
@@ -229,6 +230,7 @@ children:
         - Boolean - Validate before conversion
         attached_children: []
     - type: ParagraphBlock
+      title: Returns
       source_line: 66
       children:
       - type: MonospaceElement
@@ -327,6 +329,7 @@ children:
         - Integer - Maximum line width
         attached_children: []
     - type: ParagraphBlock
+      title: Returns
       source_line: 102
       children:
       - type: MonospaceElement
@@ -1107,6 +1110,7 @@ children:
         - batch-wide conversion options; an input's own options override them
         attached_children: []
     - type: ParagraphBlock
+      title: Returns
       source_line: 401
       children:
       - type: MonospaceElement
@@ -1191,6 +1195,7 @@ children:
         error and ok?.
       callouts: []
     - type: ParagraphBlock
+      title: Parallelism
       source_line: 407
       children:
       - type: TextContent
@@ -1235,6 +1240,7 @@ children:
         :sequential instead of :parallel.'
       callouts: []
     - type: ParagraphBlock
+      title: Inputs
       source_line: 415
       children:
       - type: MonospaceElement

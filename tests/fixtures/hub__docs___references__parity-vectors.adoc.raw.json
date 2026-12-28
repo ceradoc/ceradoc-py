@@ -202,7 +202,7 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Layer "
+                          "text": "Layer"
                         }
                       },
                       {
@@ -715,19 +715,19 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Format "
+                          "text": "Format"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Parse (format model) "
+                          "text": "Parse (format model)"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Hub (CoreModel) "
+                          "text": "Hub (CoreModel)"
                         }
                       },
                       {
@@ -1333,13 +1333,13 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Ledger "
+                          "text": "Ledger"
                         }
                       },
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Written by "
+                          "text": "Written by"
                         }
                       },
                       {
@@ -1608,7 +1608,7 @@
                       {
                         "cell": {
                           "cell_format": null,
-                          "text": "Case "
+                          "text": "Case"
                         }
                       },
                       {

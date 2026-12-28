@@ -3,6 +3,7 @@ type: DocumentElement
 title: ''
 children:
 - type: ParagraphBlock
+  title: Avant-propos
   source_line: 1
   children:
   - type: TextContent
