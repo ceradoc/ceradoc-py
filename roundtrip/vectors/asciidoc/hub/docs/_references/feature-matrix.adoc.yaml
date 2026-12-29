@@ -106,6 +106,10 @@ children:
     callouts: []
   - type: Table
     source_line: 20
+    element_attributes:
+    - type: ElementAttribute
+      name: positional
+      value: "%header"
     rows:
     - type: TableRow
       cells:
@@ -363,6 +367,10 @@ children:
   children:
   - type: Table
     source_line: 54
+    element_attributes:
+    - type: ElementAttribute
+      name: positional
+      value: "%header"
     rows:
     - type: TableRow
       cells:
@@ -974,6 +982,10 @@ children:
     callouts: []
   - type: Table
     source_line: 83
+    element_attributes:
+    - type: ElementAttribute
+      name: positional
+      value: "%header"
     rows:
     - type: TableRow
       cells:
@@ -1636,6 +1648,10 @@ children:
     callouts: []
   - type: Table
     source_line: 140
+    element_attributes:
+    - type: ElementAttribute
+      name: positional
+      value: "%header"
     rows:
     - type: TableRow
       cells:
@@ -2459,6 +2475,10 @@ children:
   children:
   - type: Table
     source_line: 223
+    element_attributes:
+    - type: ElementAttribute
+      name: positional
+      value: "%header"
     rows:
     - type: TableRow
       cells:
@@ -3087,6 +3107,10 @@ children:
   children:
   - type: Table
     source_line: 238
+    element_attributes:
+    - type: ElementAttribute
+      name: positional
+      value: "%header"
     rows:
     - type: TableRow
       cells:
@@ -4012,6 +4036,10 @@ children:
   children:
   - type: Table
     source_line: 258
+    element_attributes:
+    - type: ElementAttribute
+      name: positional
+      value: "%header"
     rows:
     - type: TableRow
       cells:
@@ -4576,6 +4604,10 @@ children:
   children:
   - type: Table
     source_line: 273
+    element_attributes:
+    - type: ElementAttribute
+      name: positional
+      value: "%header"
     rows:
     - type: TableRow
       cells:
@@ -5424,6 +5456,10 @@ children:
   children:
   - type: Table
     source_line: 291
+    element_attributes:
+    - type: ElementAttribute
+      name: positional
+      value: "%header"
     rows:
     - type: TableRow
       cells:
@@ -6462,6 +6498,10 @@ children:
   children:
   - type: Table
     source_line: 312
+    element_attributes:
+    - type: ElementAttribute
+      name: positional
+      value: "%header"
     rows:
     - type: TableRow
       cells:
@@ -7094,6 +7134,10 @@ children:
     children:
     - type: Table
       source_line: 341
+      element_attributes:
+      - type: ElementAttribute
+        name: positional
+        value: "%header"
       rows:
       - type: TableRow
         cells:
@@ -7570,6 +7614,10 @@ children:
   children:
   - type: Table
     source_line: 364
+    element_attributes:
+    - type: ElementAttribute
+      name: positional
+      value: "%header"
     rows:
     - type: TableRow
       cells:
@@ -9060,6 +9108,10 @@ children:
   children:
   - type: Table
     source_line: 511
+    element_attributes:
+    - type: ElementAttribute
+      name: positional
+      value: "%header"
     rows:
     - type: TableRow
       cells:
@@ -9289,6 +9341,10 @@ children:
   children:
   - type: Table
     source_line: 527
+    element_attributes:
+    - type: ElementAttribute
+      name: positional
+      value: "%header"
     rows:
     - type: TableRow
       cells:

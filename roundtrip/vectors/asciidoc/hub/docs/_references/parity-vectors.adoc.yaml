@@ -633,6 +633,10 @@ children:
       roundtrip:vectors:reach` — do not edit)
   - type: Table
     source_line: 103
+    element_attributes:
+    - type: ElementAttribute
+      name: options
+      value: header
     rows:
     - type: TableRow
       cells:
