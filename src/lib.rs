@@ -480,6 +480,59 @@ impl Ceradoc {
             .map_err(PyValueError::new_err)
     }
 
+    // ---- LML model-schema lane (ceradoc-rs#33) ----
+
+    /// Compile LML schema text into the sealed vocabulary table JSON
+    /// (`format: "ceradoc.lml.vocabulary/1"`, with a `checksum`).
+    fn lml_import(&self, lml_text: &str) -> PyResult<String> {
+        ceradoc_core::lml_import(lml_text).map_err(PyValueError::new_err)
+    }
+
+    /// One class's definition from a vocabulary table JSON
+    /// (`model.describe`).
+    fn lml_describe(&self, import_json: &str, class_name: &str) -> PyResult<String> {
+        ceradoc_core::lml_describe(import_json, class_name).map_err(PyValueError::new_err)
+    }
+
+    /// Hydrate an instance of the class from a data JSON (the metadata
+    /// block / attribute map) and return its JSON wire.
+    fn lml_fill(&self, import_json: &str, class_name: &str, data_json: &str) -> PyResult<String> {
+        ceradoc_core::lml_fill(import_json, class_name, data_json)
+            .map_err(PyValueError::new_err)
+    }
+
+    /// Fill an instance and serialize it through the model's own mappings
+    /// as `json`, `yaml`, `toml` or `xml`.
+    fn lml_materialize(
+        &self,
+        import_json: &str,
+        class_name: &str,
+        data_json: &str,
+        format: &str,
+    ) -> PyResult<String> {
+        ceradoc_core::lml_materialize(import_json, class_name, data_json, format)
+            .map_err(PyValueError::new_err)
+    }
+
+    /// Validate a data JSON against the imported class schema; returns the
+    /// diagnostics JSON list, `[]` when valid.
+    fn lml_validate(
+        &self,
+        import_json: &str,
+        class_name: &str,
+        data_json: &str,
+    ) -> PyResult<String> {
+        ceradoc_core::lml_validate(import_json, class_name, data_json)
+            .map_err(PyValueError::new_err)
+    }
+
+    /// The runtime's JSON Schema for the imported vocabulary (`root` names
+    /// the schema root; empty selects the inferred root).
+    #[pyo3(signature = (import_json, root=""))]
+    fn lml_schema_json(&self, import_json: &str, root: &str) -> PyResult<String> {
+        ceradoc_core::lml_schema_json(import_json, root).map_err(PyValueError::new_err)
+    }
+
     // ---- Batch ----
 
     /// Batch conversion (#47, ceradoc-ruby#674): one result per request, in
