@@ -195,6 +195,24 @@ indexing the new document (`removed` indexes the old one). The `changes`
 collection is always present, empty when the documents are semantically
 equal. Invalid JSON raises `ValueError`.
 
+LML model-schema lane (#33, ceradoc-ruby#635):
+
+| Method | Input | Output |
+| --- | --- | --- |
+| `lml_import(lml_text)` | LML schema text | vocabulary table JSON (`format: "ceradoc.lml.vocabulary/1"`, `checksum`) |
+| `lml_describe(import_json, class_name)` | vocabulary table, class name | one class's entry JSON |
+| `lml_fill(import_json, class_name, data_json)` | vocabulary table, class, data JSON | hydrated JSON wire |
+| `lml_materialize(import_json, class_name, data_json, format)` | as above + `json`/`yaml`/`toml`/`xml` | serialized instance |
+| `lml_validate(import_json, class_name, data_json)` | vocabulary table, class, data JSON | diagnostics JSON list (`[]` when valid) |
+| `lml_schema_json(import_json, root="")` | vocabulary table, schema root | the runtime's JSON Schema |
+
+The lane delegates to the engine's LML runtime (lutaml-rs); no LML is parsed
+in Python. Each diagnostic is `{"code", "severity", "message", "path",
+"attribute"}` with stable codes (`unknown_class`, `unknown_attribute`,
+`required_attribute`, `cardinality_violation`, `enum_violation`,
+`pattern_mismatch`, `type_mismatch`). The shared fixture
+`tests/fixtures/lml_import.json` is replayed by `tests/test_lml.py`.
+
 Module-level conformance helpers (shared with the Rust and TypeScript
 runners, #670):
 

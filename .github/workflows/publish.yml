@@ -62,3 +62,4 @@ jobs:
           python3 tests/test_oscal_parity.py
           python3 tests/test_batch.py
           python3 tests/test_diff.py
+          python3 tests/test_lml.py

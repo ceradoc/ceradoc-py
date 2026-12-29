@@ -139,6 +139,7 @@ jobs:
           python3 tests/test_oscal_parity.py
           python3 tests/test_batch.py
           python3 tests/test_diff.py
+          python3 tests/test_lml.py
 
   smoke-musl:
     name: Smoke (${{ matrix.name }})
@@ -169,5 +170,6 @@ jobs:
             python3 tests/test_html_mirror.py &&
             python3 tests/test_oscal_parity.py &&
             python3 tests/test_batch.py &&
-            python3 tests/test_diff.py
+            python3 tests/test_diff.py &&
+            python3 tests/test_lml.py
           '
