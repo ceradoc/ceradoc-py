@@ -95,7 +95,7 @@ dependencies = [
 
 [[package]]
 name = "ceradoc-py"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "ceradoc",
  "pyo3",
