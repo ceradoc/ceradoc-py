@@ -50,22 +50,6 @@ LANES = {
 }
 
 
-# The one sealed Selagraph input whose parse the two PARG engines disagree on
-# (ceradoc/ceradoc-ruby#669): the Ruby engine that sealed the vectors swallows
-# a PSV table row that follows a comment line between rows, and the Rust engine
-# keeps it. ceradoc-rs pins the same divergence in tests/selagraph_core_parity.rs;
-# this pins how it surfaces through the Python entry point — the recovered row,
-# and nothing else.
-KNOWN_ENGINE_DIVERGENCE = "ceradoc/spec/fixtures/selagraph/rice.sel"
-
-# The row the sealing engine lost, as the Rust engine emits it.
-RECOVERED_ROW = (
-    "| Extraneous matter: inorganic "
-    "footnote:[Inorganic extraneous matter includes stones, sand, dust, etc.] "
-    "| 0,5 | 0,5 | 0,5 | 0,5\n"
-)
-
-
 def layer_vectors(layer_root):
     """Yield (case_id, input_text, sealed_json_text) under one layer root."""
     root = VECTORS_DIR / layer_root
@@ -140,17 +124,10 @@ def main() -> int:
             except Exception as exc:  # noqa: BLE001 - report, never crash
                 failures.append(f"{lane} {case_id}: to_core failed: {exc}")
                 continue
-            if lane == "selagraph" and case_id == KNOWN_ENGINE_DIVERGENCE:
-                # Only the recovered row may differ (#669).
-                diff = first_difference(actual, sealed)
-                if diff and "rows" not in diff:
-                    failures.append(f"{lane} {case_id} to_core past #669 at {diff}")
-                    continue
-            else:
-                diff = first_difference(actual, sealed)
-                if diff:
-                    failures.append(f"{lane} {case_id} to_core at {diff}")
-                    continue
+            diff = first_difference(actual, sealed)
+            if diff:
+                failures.append(f"{lane} {case_id} to_core at {diff}")
+                continue
 
             # 2. byte-equal serialize
             expected = canonical.get(case_id)
@@ -161,16 +138,6 @@ def main() -> int:
                 emitted = serialize(sealed_text)
             except Exception as exc:  # noqa: BLE001
                 failures.append(f"{lane} {case_id}: serialize failed: {exc}")
-                continue
-            if emitted != expected and case_id == KNOWN_ENGINE_DIVERGENCE:
-                # With the recovered row removed the documents must agree.
-                without = emitted.replace(RECOVERED_ROW, "")
-                if without == expected:
-                    checked += 1
-                    continue
-                failures.append(
-                    f"{lane} {case_id} diverges past the #669 recovered row"
-                )
                 continue
             if emitted != expected:
                 offset = next(
