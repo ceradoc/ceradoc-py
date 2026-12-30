@@ -133,7 +133,7 @@ def main() -> int:
     )
     hub_root = CRATE_ROOT / "roundtrip" / "vectors" / "asciidoc" / "hub"
     hub_files = sorted(hub_root.rglob("*.json"))
-    assert len(hub_files) == 124, f"expected 124 hub vectors, found {len(hub_files)}"
+    assert len(hub_files) == 127, f"expected 127 hub vectors, found {len(hub_files)}"
     pipeline_failures = []
     for hub_path in hub_files:
         rel = hub_path.relative_to(hub_root).as_posix().removesuffix(".json")
@@ -177,7 +177,7 @@ def main() -> int:
     md_format_root = md_vectors_root / "format-model"
     md_hub_root = md_vectors_root / "hub"
     md_files = sorted(md_format_root.rglob("*.json"))
-    assert len(md_files) == 249, f"expected 249 markdown vectors, found {len(md_files)}"
+    assert len(md_files) == 250, f"expected 250 markdown vectors, found {len(md_files)}"
     md_serialized = json.loads(
         (fixtures_dir / "markdown_serialized.json").read_text(encoding="utf-8")
     )
