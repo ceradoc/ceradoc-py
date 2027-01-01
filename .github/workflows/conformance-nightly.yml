@@ -24,7 +24,7 @@ env:
   # The ceradoc-ruby revision holding the corpus the scheduled run replays.
   # Pinned so every report is reproducible; bump it (or pass `ref` on
   # dispatch) to track a newer corpus.
-  CORPUS_REF: 220c5bda9cf34569a56233b5986b0163a6f9a5e5
+  CORPUS_REF: 3cb2a644817aebe335a70c8a55e6760d074d9f0e
   CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
 
 jobs:
