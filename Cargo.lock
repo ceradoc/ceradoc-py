@@ -97,8 +97,8 @@ dependencies = [
 
 [[package]]
 name = "ceradoc"
-version = "0.1.7"
-source = "git+https://github.com/ceradoc/ceradoc-rs?rev=e73337b114fae26ee2836b962f108a464c518417#e73337b114fae26ee2836b962f108a464c518417"
+version = "0.1.8"
+source = "git+https://github.com/ceradoc/ceradoc-rs?rev=c86832ad927fbb7c6bc2c687926c185888caa3e7#c86832ad927fbb7c6bc2c687926c185888caa3e7"
 dependencies = [
  "flate2",
  "leptris",
@@ -114,7 +114,7 @@ dependencies = [
 
 [[package]]
 name = "ceradoc-py"
-version = "0.1.10"
+version = "0.1.11"
 dependencies = [
  "ceradoc",
  "pyo3",
