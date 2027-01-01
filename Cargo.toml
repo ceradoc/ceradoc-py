@@ -1,6 +1,6 @@
 [package]
 name = "ceradoc-py"
-version = "0.1.10"
+version = "0.1.11"
 edition = "2021"
 authors = ["Ribose Inc. <open.source@ribose.com>"]
 license = "MIT"
@@ -12,7 +12,7 @@ name = "ceradoc"
 crate-type = ["cdylib"]
 
 [dependencies]
-ceradoc-core = { package = "ceradoc", git = "https://github.com/ceradoc/ceradoc-rs", rev = "e73337b114fae26ee2836b962f108a464c518417", features = ["lml"] }
+ceradoc-core = { package = "ceradoc", git = "https://github.com/ceradoc/ceradoc-rs", rev = "c86832ad927fbb7c6bc2c687926c185888caa3e7", features = ["lml"] }
 pyo3 = { version = "0.22", features = ["extension-module", "abi3-py38"] }
 serde_json = "1.0"
 
