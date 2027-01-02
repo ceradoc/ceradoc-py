@@ -429,6 +429,26 @@ impl Ceradoc {
         engine.to_cham(input).map_err(PyValueError::new_err)
     }
 
+    /// Validate CHAM input and return the diagnostics JSON list
+    /// (`CHAM001`–`CHAM012`).
+    fn validate_cham(&self, input: &str) -> PyResult<String> {
+        let engine = cham_engine()?;
+        to_json(&engine.validate_cham(input).map_err(PyValueError::new_err)?)
+    }
+
+    /// Load a CHAM piece folder from a directory path: the primary
+    /// `text.cham.md` merged with secondary `*.cham.md` annotations,
+    /// `part-*.cham.md` parts and nearest-ancestor `book.yaml` defaults
+    /// (CHAM §04, §10, §18).
+    fn load_cham_piece(&self, dir: &str) -> PyResult<String> {
+        let engine = cham_engine()?;
+        to_json(
+            &engine
+                .load_cham_piece(std::path::Path::new(dir))
+                .map_err(PyValueError::new_err)?,
+        )
+    }
+
     /// CHAM -> Markdown bytes-in/bytes-out conversion.
     fn convert_cham_to_markdown(&self, input: &str) -> PyResult<String> {
         let engine = cham_engine()?;
@@ -538,8 +558,8 @@ impl Ceradoc {
     /// Batch conversion (#47, ceradoc-ruby#674): one result per request, in
     /// request order.
     ///
-    /// Each request is a dict with `input`, `from` and `to` (the five format
-    /// lanes `asciidoc`, `markdown`, `selagraph`, `latex`, `rst`, matched
+    /// Each request is a dict with `input`, `from` and `to` (the six format
+    /// lanes `asciidoc`, `markdown`, `selagraph`, `latex`, `rst`, `cham`, matched
     /// case-insensitively with the Ruby format catalog's aliases). Each
     /// result is `{"ok": True, "output": ...}` or
     /// `{"ok": False, "error": {"code": ..., "message": ...}}`: a failing
