@@ -108,6 +108,10 @@ jobs:
           - { name: windows-arm64, runner: windows-11-arm, artifact: wheels-win-arm64, arch: arm64 }
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: hanologyorg/cham-format
+          path: cham-format
 
       - uses: actions/setup-python@v5
         if: matrix.arch == 'host'
@@ -132,11 +136,15 @@ jobs:
           python3 -m pip install dist/*.whl
 
       - name: Replay the parity corpus
+        env:
+          CHAM_CONFORMANCE_DIR: ${{ github.workspace }}/cham-format/conformance/cham
+          REQUIRE_CHAM_CONFORMANCE: '1'
         run: |
           python3 tests/test_python_parity.py
           python3 tests/test_lane_parity.py
           python3 tests/test_html_mirror.py
           python3 tests/test_oscal_parity.py
+          python3 tests/test_cham_conformance.py
           python3 tests/test_batch.py
           python3 tests/test_diff.py
           python3 tests/test_lml.py
@@ -153,6 +161,10 @@ jobs:
           - { name: musllinux-aarch64, runner: ubuntu-22.04-arm, artifact: wheels-musllinux-aarch64 }
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: hanologyorg/cham-format
+          path: cham-format
 
       - uses: actions/download-artifact@v4
         with:
@@ -161,7 +173,7 @@ jobs:
 
       - name: Install and test inside Alpine
         run: |
-          docker run --rm -v "$GITHUB_WORKSPACE":/io -w /io alpine:3.20 sh -c '
+          docker run --rm -v "$GITHUB_WORKSPACE":/io -w /io -e CHAM_CONFORMANCE_DIR=/io/cham-format/conformance/cham -e REQUIRE_CHAM_CONFORMANCE=1 alpine:3.20 sh -c '
             apk add -q python3 py3-pip &&
             python3 tests/check_wheel.py &&
             PIP_BREAK_SYSTEM_PACKAGES=1 pip3 install -q dist/*.whl &&
@@ -169,6 +181,7 @@ jobs:
             python3 tests/test_lane_parity.py &&
             python3 tests/test_html_mirror.py &&
             python3 tests/test_oscal_parity.py &&
+            python3 tests/test_cham_conformance.py &&
             python3 tests/test_batch.py &&
             python3 tests/test_diff.py &&
             python3 tests/test_lml.py
