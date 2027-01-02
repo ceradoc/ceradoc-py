@@ -44,6 +44,10 @@ jobs:
         os: [ubuntu-22.04, macos-15, windows-2022]
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: hanologyorg/cham-format
+          path: cham-format
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -56,10 +60,14 @@ jobs:
             sleep 15
           done
       - name: Replay the parity corpus through the published wheel
+        env:
+          CHAM_CONFORMANCE_DIR: ${{ github.workspace }}/cham-format/conformance/cham
+          REQUIRE_CHAM_CONFORMANCE: '1'
         run: |
           python3 tests/test_python_parity.py
           python3 tests/test_lane_parity.py
           python3 tests/test_oscal_parity.py
+          python3 tests/test_cham_conformance.py
           python3 tests/test_batch.py
           python3 tests/test_diff.py
           python3 tests/test_lml.py
